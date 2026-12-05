@@ -614,6 +614,35 @@ button {
   margin: 20px 0;
 }
 
+  /* PREVENT THE STATIC FROM BEING CUT OFF */
+
+#soro-blog {
+  min-height: 2200px;
+  height: auto;
+  overflow: visible !important;
+}
+
+#soro-blog iframe {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 2200px !important;
+  height: 2200px !important;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  #soro-blog {
+    min-height: 2400px;
+    padding: 12px 0;
+  }
+
+  #soro-blog iframe {
+    min-height: 2400px !important;
+    height: 2400px !important;
+  }
+}
+
 /* SUBMISSIONS AND SPONSOR */
 
 .split {
