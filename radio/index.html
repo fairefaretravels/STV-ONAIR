@@ -513,13 +513,18 @@ button {
   text-transform: uppercase;
 }
 
-/* THE STATIC */
+
+/* =================================
+   THE STATIC
+================================= */
 
 .static-section {
+  width: 100%;
   padding: 90px 8%;
   background: var(--white);
   color: var(--black);
   text-align: center;
+  overflow-x: clip;
 }
 
 .static-section .label {
@@ -565,10 +570,13 @@ button {
   color: #080808;
 }
 
+/* SORO PUBLICATION */
+
 #soro-blog {
   display: block;
   width: 100%;
   max-width: 850px;
+  min-width: 0;
   margin: 50px auto 0;
   padding: 20px;
   color: #111;
@@ -576,11 +584,14 @@ button {
   font-size: 16px;
   line-height: 1.7;
   text-align: left;
-  overflow: visible;
+  overflow-x: clip;
+  overflow-y: visible;
 }
 
-#soro-blog * {
-  box-sizing: border-box;
+#soro-blog *,
+#soro-blog *::before,
+#soro-blog *::after {
+  box-sizing: border-box !important;
   max-width: 100%;
   letter-spacing: normal !important;
   text-transform: none;
@@ -591,7 +602,7 @@ button {
   padding: 0 !important;
   font-size: 16px !important;
   line-height: 1.7 !important;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 #soro-blog h1,
@@ -600,48 +611,85 @@ button {
   margin: 24px 0 14px !important;
   font-weight: 800;
   line-height: 1.25 !important;
+  overflow-wrap: anywhere;
 }
 
 #soro-blog a {
   color: #111 !important;
   text-decoration: underline;
+  overflow-wrap: anywhere;
 }
 
 #soro-blog img {
-  width: auto;
-  max-width: 100%;
-  height: auto;
+  display: block;
+  max-width: 100% !important;
+  height: auto !important;
   margin: 20px 0;
-}
-
-  /* PREVENT THE STATIC FROM BEING CUT OFF */
-
-#soro-blog {
-  min-height: 2200px;
-  height: auto;
-  overflow: visible !important;
 }
 
 #soro-blog iframe {
   display: block;
   width: 100% !important;
   max-width: 100% !important;
-  min-height: 2200px !important;
-  height: 2200px !important;
   border: 0;
 }
 
+/* MOBILE LAYOUT */
+
 @media (max-width: 700px) {
-  #soro-blog {
-    min-height: 2400px;
-    padding: 12px 0;
+
+  .static-section {
+    padding: 75px 6%;
   }
 
-  #soro-blog iframe {
-    min-height: 2400px !important;
-    height: 2400px !important;
+  .static-section h2 {
+    font-size: clamp(48px, 13vw, 76px);
+    letter-spacing: -2px;
+  }
+
+  .static-section .lede {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  #soro-blog {
+    width: 100%;
+    max-width: 100%;
+    margin: 32px auto 0;
+    padding: 10px 0;
+    overflow-x: clip;
+  }
+
+  /* Stack article columns vertically */
+
+  #soro-blog [style*="grid-template-columns"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #soro-blog [style*="display: flex"],
+  #soro-blog [style*="display:flex"] {
+    flex-direction: column !important;
+    flex-wrap: wrap !important;
+  }
+
+  #soro-blog img {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+  }
+
+  #soro-blog h1,
+  #soro-blog h2,
+  #soro-blog h3,
+  #soro-blog p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
   }
 }
+
 
 /* SUBMISSIONS AND SPONSOR */
 
