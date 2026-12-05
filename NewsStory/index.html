@@ -637,43 +637,38 @@
     background:#050505;
   ">
 
-    <!-- CARD: PROFESSOR GRIFF -->
+    
+<!-- CARD: PROFESSOR GRIFF -->
 <article class="issue-card visible" data-month="jun-2026">
 
   <div style="
     position:relative;
     width:100%;
     min-height:420px;
-    overflow:hidden;
     background:#050505;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
   ">
-
-    <img
-      src="/Griff.JPG"
-      alt="Professor Griff"
-      style="
-        position:absolute;
-        inset:0;
-        width:100%;
-        height:100%;
-        object-fit:cover;
-        display:block;
-      "
-    >
 
     <div style="
       position:absolute;
       inset:0;
       background:linear-gradient(
-        to top,
-        rgba(0,0,0,0.96) 0%,
-        rgba(0,0,0,0.72) 38%,
-        rgba(0,0,0,0.20) 75%,
-        rgba(0,0,0,0.05) 100%
+        135deg,
+        #171717 0%,
+        #080808 55%,
+        #000 100%
       );
     "></div>
 
-    <div class="card-overlay">
+    <div class="card-overlay" style="
+      position:relative;
+      z-index:2;
+      width:100%;
+      padding:35px;
+      color:#fff;
+    ">
 
       <span class="card-tag">
         Exclusive Interview · Jun 2026
@@ -693,16 +688,17 @@
         The Static · STV Radiomeltdown
       </p>
 
-    </div>
+      <a href="/TheStatic-Griff/"
+         class="card-read">
+        Read Feature →
+      </a>
 
-    <a href="/TheStatic-Griff/"
-       class="card-read">
-      Read Feature →
-    </a>
+    </div>
 
   </div>
 
 </article>
+
 
 
 <!-- CARD: EMIL GORDON SR. -->
