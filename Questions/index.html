@@ -12,17 +12,53 @@
   -webkit-tap-highlight-color: transparent;
 }
 :root {
-  --bg: #0a0f0a;
-  --surface: #0f1a0f;
-  --surface2: #151f15;
-  --border: #1a3a1a;
-  --border2: #2a4a2a;
-  --text: #f0ede8;
-  --muted: #7a8a7a;
-  --dim: #3a5a3a;
-  --accent: #FFD700;
-  --green: #4db897;
-  --green-bg: #0d2a1d;
+  --bg: #000000;
+  --surface: #111111;
+  --surface2: #1a1a1a;
+  --border: #333333;
+  --border2: #555555;
+  --text: #ffffff;
+  --muted: #cccccc;
+  --dim: #888888;
+  --accent: #ffffff;
+  --green: #ffffff;
+  --green-bg: #111111;
+}
+
+/* Global styling */
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: #ffffff;
+}
+
+a:hover {
+  color: #cccccc;
+}
+
+button {
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #ffffff;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #cccccc;
+}
+
+input, textarea, select {
+  background: #111111;
+  color: #ffffff;
+  border: 1px solid #555555;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #888888;
 }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -368,6 +404,10 @@ body {
     <div class="counter-label">Selected</div>
   </div>
 </div>
+
+    <a href="https://radiomeltdown.com/" class="station-back">
+  ← BACK TO RADIO MELTDOWN
+</a>
   </header>
   <main id="content">
 <div class="instruction">
@@ -438,6 +478,26 @@ body {
   <button type="button" data-act="back" autofocus>GO BACK &amp; UPLOAD YOUR FILES</button>
   <button type="button" data-act="go">CONTINUE SUBMISSION</button>
 </dialog>
+  <!-- INTERVIEW BOOKING -->
+<section class="interview-booking">
+  <h2>READY TO BOOK YOUR INTERVIEW?</h2>
+
+  <p>
+    Choose a convenient time to meet with Mack and discuss
+    your artist feature, music, and promotional opportunities.
+  </p>
+
+  <a
+    href="https://koalendar.com/e/Meet-With-Mack"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="booking-button">
+    BOOK YOUR INTERVIEW
+  </a>
+</section>
+  <a href="https://radiomeltdown.com/" class="station-back">
+  ← RETURN TO MAIN STATION
+</a>
 <script>
 /*
   STV INTERVIEW QUESTIONS
