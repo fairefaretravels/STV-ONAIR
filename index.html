@@ -161,19 +161,85 @@ img { max-width: 100%; height: auto; }
 #radioStatus { margin-top: 16px; min-height: 1.6em; color: #d0d0d0; font-size: 15px; }
 #radioStatus a { text-decoration: underline; }
 
-/* PROMO */
+/* PROMO LOOP */
 .promo-section {
   padding: 48px 20px;
   border-bottom: 1px solid var(--line);
+}
+.promo-inner { max-width: 900px; margin: 0 auto; }
+.promo-label {
+  font-family: var(--serif);
+  font-size: clamp(20px, 3.4vw, 26px);
+  margin: 0 0 14px;
   text-align: center;
+  min-height: 1.3em;
 }
-.promo-label { font-size: 14px; color: var(--gray); }
-.promo-section img {
+.promo-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  max-height: 520px;
+  width: 100%;
+  background: #000;
+  border: 1px solid #555;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.promo-slide {
+  position: absolute; inset: 0;
+  opacity: 0;
+  transition: opacity .6s;
+  pointer-events: none;
+}
+.promo-slide.on { opacity: 1; pointer-events: auto; }
+.promo-slide img, .promo-slide video {
   display: block;
-  width: 100%; max-width: 900px; max-height: 440px;
+  width: 100%; height: 100%;
   object-fit: contain;
-  margin: 18px auto 0;
+  max-height: none;
+  margin: 0;
 }
+.promo-arrow {
+  position: absolute; top: 50%;
+  transform: translateY(-50%);
+  width: 46px; height: 46px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: rgba(0,0,0,.65);
+  color: #fff;
+  font-size: 24px; line-height: 1;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.promo-arrow:hover { background: #fff; color: #000; }
+.promo-arrow.prev { left: 10px; }
+.promo-arrow.next { right: 10px; }
+.promo-bar {
+  display: flex; align-items: center; gap: 14px;
+  margin-top: 14px;
+}
+.promo-dots { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.promo-dot {
+  width: 28px; height: 28px;      /* roomy tap target */
+  padding: 0; border: 0; background: transparent;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.promo-dot::before {
+  content: "";
+  width: 12px; height: 12px;
+  border-radius: 50%;
+  border: 2px solid #888;
+}
+.promo-dot.on::before { background: #fff; border-color: #fff; }
+.promo-pause {
+  min-height: 40px;
+  padding: 8px 18px;
+  background: transparent; color: #fff;
+  border: 2px solid #fff;
+  font-weight: bold; font-size: 14px;
+  cursor: pointer;
+}
+.promo-pause:hover { background: #fff; color: #000; }
 
 /* MORE THAN RADIO */
 .network-grid {
@@ -269,11 +335,13 @@ footer a { color: #fff; text-decoration: underline; padding: 6px 0; }
   .network-card { min-height: 170px; }
   .radio-player { padding: 26px 16px; }
   .btn { width: 100%; }
+  .promo-stage { aspect-ratio: 4 / 3; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero video { display: none; }
+  .promo-slide { transition: none; }
 }
 </style>
 </head>
@@ -328,10 +396,19 @@ footer a { color: #fff; text-decoration: underline; padding: 6px 0; }
   </div>
 </section>
 
-<!-- PROMO -->
-<section class="promo-section">
-  <div class="promo-label">Featured: The 10 at 10</div>
-  <img src="/Vid10.gif" alt="The 10 at 10 promotional feature" loading="lazy" decoding="async">
+<!-- PROMO LOOP -->
+<section class="promo-section" aria-roledescription="carousel" aria-label="Featured promos">
+  <div class="promo-inner">
+    <div class="promo-label" id="promoLabel"></div>
+    <div class="promo-stage" id="promoStage">
+      <button type="button" class="promo-arrow prev" id="promoPrev" aria-label="Previous promo">&#8249;</button>
+      <button type="button" class="promo-arrow next" id="promoNext" aria-label="Next promo">&#8250;</button>
+    </div>
+    <div class="promo-bar">
+      <div class="promo-dots" id="promoDots"></div>
+      <button type="button" class="promo-pause" id="promoPause">Pause</button>
+    </div>
+  </div>
 </section>
 
 <!-- MORE THAN RADIO (on-site only) -->
@@ -458,6 +535,136 @@ audio.addEventListener("error", () => {
 volume.addEventListener("input", () => { audio.volume = Number(volume.value); });
 
 document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+/* PROMO LOOP
+   Add, remove or reorder items here.
+   type: "img" or "video" | label: heading shown above the promo
+   secs: how long an image/GIF stays up (videos play to the end) */
+const PROMOS = [
+  { type: "img",   src: "/Vid10.gif",          label: "Featured: The 10 at 10", alt: "The 10 at 10 promotional feature", secs: 7 },
+  { type: "img",   src: "/propic.PNG",         label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
+  { type: "video", src: "/Vid9.mp4",           label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo video" },
+  { type: "img",   src: "/Cruizn-promo 2.png", label: "Cruizn Promo", alt: "Cruizn promo", secs: 5 },
+  { type: "video", src: "/3dvid1.mp4",         label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo video" },
+  { type: "img",   src: "/IMGseo.jpg",         label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
+  { type: "img",   src: "/IMG10.jpg",          label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
+  { type: "img",   src: "/IMG_0667.jpeg",      label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
+  { type: "img",   src: "/IMG_0664.jpeg",      label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 }
+];
+const MAX_VIDEO_SECS = 15;
+
+(function () {
+  const section = document.querySelector(".promo-section");
+  const stage = document.getElementById("promoStage");
+  const dotsEl = document.getElementById("promoDots");
+  const labelEl = document.getElementById("promoLabel");
+  const pauseBtn = document.getElementById("promoPause");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const items = [];
+  let cur = -1, timer = null, playing = !reduce, hover = false, inView = true;
+
+  PROMOS.forEach((cfg, n) => {
+    const slide = document.createElement("div");
+    slide.className = "promo-slide";
+    let el;
+    if (cfg.type === "video") {
+      el = document.createElement("video");
+      el.muted = true; el.playsInline = true; el.preload = "metadata";
+      el.setAttribute("muted", ""); el.setAttribute("playsinline", "");
+      el.setAttribute("aria-label", cfg.alt);
+      el.addEventListener("ended", () => { if (playing && items[cur] === it) next(); });
+    } else {
+      el = document.createElement("img");
+      el.alt = cfg.alt; el.decoding = "async";
+      if (n > 0) el.loading = "lazy";
+    }
+    el.src = encodeURI(cfg.src);
+    const it = { cfg, slide, el };
+    el.addEventListener("error", () => removeItem(it));
+    slide.appendChild(el);
+    stage.insertBefore(slide, document.getElementById("promoPrev"));
+    items.push(it);
+  });
+
+  function drawDots() {
+    dotsEl.innerHTML = "";
+    items.forEach((it, i) => {
+      const d = document.createElement("button");
+      d.type = "button";
+      d.className = "promo-dot" + (i === cur ? " on" : "");
+      d.setAttribute("aria-label", "Show promo " + (i + 1) + " of " + items.length);
+      d.addEventListener("click", () => { show(i); schedule(); });
+      dotsEl.appendChild(d);
+    });
+  }
+  function removeItem(it) {          /* skip any file that fails to load */
+    const i = items.indexOf(it);
+    if (i < 0) return;
+    it.slide.remove();
+    items.splice(i, 1);
+    if (!items.length) { section.style.display = "none"; return; }
+    if (i === cur) { cur = -1; show(i % items.length); schedule(); }
+    else { if (i < cur) cur--; drawDots(); }
+  }
+  function show(i) {
+    if (!items.length) return;
+    i = (i + items.length) % items.length;
+    items.forEach((it, k) => {
+      const on = k === i;
+      it.slide.classList.toggle("on", on);
+      if (it.cfg.type === "video") {
+        if (on) { try { it.el.currentTime = 0; const p = it.el.play(); if (p) p.catch(() => {}); } catch (e) {} }
+        else it.el.pause();
+      }
+    });
+    cur = i;
+    labelEl.textContent = items[i].cfg.label || "";
+    drawDots();
+  }
+  function next() { show(cur + 1); schedule(); }
+  function schedule() {
+    clearTimeout(timer);
+    if (!playing || hover || !inView || !items.length || !items[cur]) return;
+    const it = items[cur];
+    const ms = it.cfg.type === "video" ? MAX_VIDEO_SECS * 1000 : (it.cfg.secs || 5) * 1000;
+    timer = setTimeout(next, ms);
+  }
+  function setPlay(v) {
+    playing = v;
+    pauseBtn.textContent = v ? "Pause" : "Play";
+    const it = items[cur];
+    if (it && it.cfg.type === "video") { if (v) { const p = it.el.play(); if (p) p.catch(() => {}); } else it.el.pause(); }
+    schedule();
+  }
+
+  document.getElementById("promoPrev").addEventListener("click", () => { show(cur - 1); schedule(); });
+  document.getElementById("promoNext").addEventListener("click", next);
+  pauseBtn.addEventListener("click", () => setPlay(!playing));
+  stage.addEventListener("mouseenter", () => { hover = true; clearTimeout(timer); });
+  stage.addEventListener("mouseleave", () => { hover = false; schedule(); });
+
+  let x0 = null;
+  stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); schedule(); }
+  });
+
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else schedule(); });
+  if ("IntersectionObserver" in window) {   /* only loop while it's on screen */
+    new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting;
+      const it = items[cur];
+      if (it && it.cfg.type === "video") { if (inView && playing) { const p = it.el.play(); if (p) p.catch(() => {}); } else it.el.pause(); }
+      schedule();
+    }, { threshold: 0.25 }).observe(section);
+  }
+
+  pauseBtn.textContent = playing ? "Pause" : "Play";
+  show(0);
+  schedule();
+})();
 </script>
 
 </body>
