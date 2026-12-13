@@ -1,0 +1,1127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a10">
+
+<title>CHANNEL 6 | SENSTACK ARCADE</title>
+<meta name="description" content="Channel 6 Gaming Network. Live broadcasts, interactive games and Mack in the Dark Radio.">
+
+<style>
+:root {
+  --bg:#080a10;
+  --panel:#111622;
+  --panel2:#171f2d;
+  --line:#29364b;
+  --green:#56e39f;
+  --cyan:#42e8f5;
+  --purple:#a878ff;
+  --gold:#ffd166;
+  --pink:#ff4fa3;
+  --muted:#9aa8bd;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:
+    radial-gradient(ellipse at 50% -20%,#202b45 0%,#0a0d16 50%,#07090e 100%);
+  color:#f4f7ff;
+  font-family:Inter,system-ui,Segoe UI,sans-serif;
+  min-height:100vh;
+}
+
+button,input {font:inherit}
+button {cursor:pointer}
+a {color:inherit}
+
+.shell {
+  max-width:1450px;
+  margin:auto;
+  padding:16px;
+}
+
+/* HEADER */
+
+.ad-slot {
+  min-height:70px;
+  border:1px dashed #526078;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  color:#77869c;
+  font-size:10px;
+  letter-spacing:.2em;
+  margin-bottom:22px;
+  background:#0d111b;
+}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:22px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+
+.mark {
+  width:52px;
+  height:52px;
+  border:2px solid var(--green);
+  display:grid;
+  place-items:center;
+  color:var(--green);
+  font-size:25px;
+  font-weight:1000;
+  transform:skew(-5deg);
+  box-shadow:0 0 24px #56e39f33;
+}
+
+.brand h1 {
+  font-size:clamp(25px,4vw,40px);
+  margin:0;
+  line-height:1;
+  letter-spacing:.1em;
+}
+
+.brand p {
+  margin:7px 0 0;
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.2em;
+}
+
+.network-status {
+  color:var(--green);
+  border:1px solid #315b51;
+  background:#10251d;
+  padding:9px 13px;
+  border-radius:30px;
+  font-size:10px;
+  letter-spacing:.12em;
+}
+
+/* PANELS */
+
+.panel {
+  background:linear-gradient(145deg,#151c2aee,#0e1420f2);
+  border:1px solid var(--line);
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 14px 40px #0005;
+}
+
+.panel-head {
+  padding:15px 17px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.eyebrow {
+  color:var(--green);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.2em;
+}
+
+.panel-head h2 {
+  font-size:14px;
+  margin:5px 0 0;
+  letter-spacing:.08em;
+}
+
+.live-indicator {
+  color:#ff80b5;
+  font-size:10px;
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+
+/* LIVE BROADCAST */
+
+.broadcast {
+  margin-bottom:17px;
+}
+
+.broadcast-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 260px;
+  gap:0;
+}
+
+.broadcast-screen {
+  position:relative;
+  background:#030509;
+  aspect-ratio:16/9;
+  min-height:240px;
+}
+
+.broadcast-screen iframe {
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  border:0;
+  background:#030509;
+}
+
+.screen-label {
+  position:absolute;
+  top:12px;
+  left:12px;
+  z-index:2;
+  pointer-events:none;
+  background:#080d16dc;
+  border:1px solid #34435a;
+  padding:7px 10px;
+  border-radius:5px;
+  font-size:9px;
+  letter-spacing:.15em;
+}
+
+.broadcast-side {
+  padding:18px;
+  border-left:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:13px;
+  background:#101724;
+}
+
+.broadcast-side h3 {
+  font-size:20px;
+  margin:0;
+  letter-spacing:.08em;
+}
+
+.broadcast-side p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin:0;
+}
+
+.btn {
+  border:1px solid var(--line);
+  background:#1b2637;
+  color:#f5f8ff;
+  border-radius:8px;
+  padding:12px 14px;
+  font-weight:850;
+  font-size:10px;
+  letter-spacing:.09em;
+  text-decoration:none;
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  gap:7px;
+  transition:.18s;
+}
+
+.btn:hover {
+  border-color:var(--green);
+  transform:translateY(-1px);
+}
+
+.btn.primary {
+  background:var(--green);
+  color:#06130d;
+  border-color:var(--green);
+}
+
+.btn.cyan {
+  color:var(--cyan);
+  border-color:#287f8a;
+}
+
+.btn.purple {
+  color:#d0b5ff;
+  border-color:#6843a1;
+}
+
+.broadcast-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:14px;
+  border-top:1px solid var(--line);
+}
+
+.feed-note {
+  color:var(--muted);
+  font-size:10px;
+  padding:0 15px 14px;
+}
+
+/* GAME PLAYER */
+
+.game-player {
+  display:none;
+  margin-bottom:17px;
+}
+
+.game-player.show {
+  display:block;
+}
+
+.game-screen {
+  position:relative;
+  background:#030509;
+  aspect-ratio:16/9;
+  min-height:220px;
+}
+
+.game-screen iframe {
+  width:100%;
+  height:100%;
+  position:absolute;
+  inset:0;
+  border:0;
+}
+
+.game-controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:13px;
+}
+
+/* GAME LIBRARY */
+
+.game-section {
+  margin-bottom:17px;
+}
+
+.game-tools {
+  padding:14px;
+  display:grid;
+  gap:12px;
+  border-bottom:1px solid var(--line);
+}
+
+.search-wrap {
+  position:relative;
+}
+
+.game-search {
+  width:100%;
+  padding:15px 45px 15px 15px;
+  border:1px solid #456052;
+  border-radius:9px;
+  background:#080d12;
+  color:white;
+  font-size:14px;
+  outline:none;
+}
+
+.game-search:focus {
+  border-color:var(--green);
+  box-shadow:0 0 0 3px #56e39f22;
+}
+
+.game-search::placeholder {color:#89968e}
+
+.clear-search {
+  position:absolute;
+  right:10px;
+  top:50%;
+  transform:translateY(-50%);
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font-size:21px;
+  display:none;
+}
+
+.clear-search.show {display:block}
+
+.game-toolbar {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.game-count {
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:.12em;
+}
+
+.category-filters {
+  display:flex;
+  gap:7px;
+  overflow-x:auto;
+  padding:2px 0 7px;
+  scrollbar-width:thin;
+}
+
+.filter-btn {
+  flex:0 0 auto;
+  padding:8px 12px;
+  border:1px solid var(--line);
+  background:#101827;
+  color:#aab7c8;
+  border-radius:30px;
+  font-size:9px;
+  font-weight:850;
+  letter-spacing:.08em;
+}
+
+.filter-btn.active {
+  background:var(--green);
+  color:#06130d;
+  border-color:var(--green);
+}
+
+.game-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+  gap:11px;
+  padding:15px;
+}
+
+.game-card {
+  min-width:0;
+  min-height:115px;
+  text-align:left;
+  border:1px solid var(--line);
+  background:#101827;
+  border-radius:10px;
+  overflow:hidden;
+  color:white;
+  padding:0;
+  transition:.18s;
+}
+
+.game-card:hover,
+.game-card.active {
+  border-color:var(--green);
+  box-shadow:0 0 18px #56e39f25;
+  transform:translateY(-2px);
+}
+
+.game-card[hidden] {display:none!important}
+
+.game-art {
+  height:88px;
+  background:linear-gradient(135deg,#1d2a42,#10131d);
+  display:grid;
+  place-items:center;
+  color:var(--cyan);
+  font-weight:950;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-align:center;
+  padding:8px;
+}
+
+.game-card:nth-child(4n+2) .game-art {color:var(--purple)}
+.game-card:nth-child(4n+3) .game-art {color:var(--gold)}
+.game-card:nth-child(4n+4) .game-art {color:var(--pink)}
+
+.game-info {padding:10px}
+
+.game-info b {
+  display:block;
+  font-size:12px;
+}
+
+.game-info small {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.no-games {
+  display:none;
+  padding:35px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.no-games.show {display:block}
+
+/* RADIO */
+
+.radio {
+  position:sticky;
+  bottom:10px;
+  z-index:10;
+  margin:18px 0;
+  padding:12px 14px;
+  background:#101a25f5;
+  border:1px solid #315b51;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 10px 35px #0009;
+  backdrop-filter:blur(12px);
+}
+
+.radio-icon {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  background:#183c30;
+  border-radius:9px;
+  color:var(--green);
+  font-size:21px;
+}
+
+.radio-meta {
+  min-width:0;
+  flex:1;
+}
+
+.radio-meta b {
+  display:block;
+  font-size:12px;
+}
+
+.radio-meta small {
+  color:var(--muted);
+  font-size:9px;
+}
+
+.radio button {
+  border:1px solid #39765e;
+  background:#17392c;
+  color:var(--green);
+  padding:10px 14px;
+  border-radius:8px;
+  font-weight:850;
+  font-size:10px;
+}
+
+.radio input[type=range] {
+  width:85px;
+  accent-color:var(--green);
+}
+
+.foot {
+  padding:20px;
+  text-align:center;
+  color:#66758b;
+  font-size:10px;
+  letter-spacing:.15em;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  .broadcast-layout {
+    grid-template-columns:1fr;
+  }
+
+  .broadcast-side {
+    border-left:0;
+    border-top:1px solid var(--line);
+    padding:17px;
+  }
+
+  .broadcast-side h3 {font-size:17px}
+}
+
+@media(max-width:560px) {
+  .shell {padding:10px}
+  .top {align-items:flex-start}
+  .brand h1 {font-size:25px}
+  .brand p {font-size:8px}
+  .mark {width:43px;height:43px}
+  .network-status {font-size:8px;padding:8px}
+  .broadcast-screen {min-height:210px}
+  .game-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .radio {gap:8px}
+  .radio input[type=range] {width:58px}
+  .radio-meta small {font-size:8px}
+  .radio button {padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="shell">
+
+  <!-- ADVERTISEMENT SPACE -->
+
+  <div class="ad-slot">
+    CHANNEL 6 ADVERTISING · RESERVED PLACEMENT
+  </div>
+
+  <!-- HEADER -->
+
+  <header class="top">
+
+    <div class="brand">
+      <div class="mark">6</div>
+      <div>
+        <h1>CHANNEL 6</h1>
+        <p>SENSTACK ARCADE · GAMING NETWORK</p>
+      </div>
+    </div>
+
+    <div class="network-status">● NETWORK ACTIVE</div>
+
+  </header>
+
+  <!-- LIVE GROUP BROADCAST -->
+
+  <section class="panel broadcast">
+
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">CHANNEL 6 · LIVE BROADCAST</div>
+        <h2>THE GROUP SCENE</h2>
+      </div>
+
+      <span class="live-indicator">● LIVE FEED</span>
+    </div>
+
+    <div class="broadcast-layout">
+
+      <div class="broadcast-screen">
+
+        <div class="screen-label">CH 6 · WHATSTHE411</div>
+
+        <iframe
+          id="broadcastFeed"
+          src="https://vdo.ninja/?scene=0&amp;room=whatsthe411&amp;roomkey=DfmbmuvdavLBPykP"
+          title="Channel 6 VDO Ninja Group Scene"
+          allow="camera; microphone; autoplay; fullscreen; display-capture; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+
+      </div>
+
+      <aside class="broadcast-side">
+
+        <div class="eyebrow">YOU'RE WATCHING</div>
+
+        <h3>WHAT'S THE 411?</h3>
+
+        <p>
+          Welcome to Channel 6. Watch the live group broadcast,
+          join the conversation and become part of the show.
+        </p>
+
+        <a
+          class="btn primary"
+          href="https://vdo.ninja/?room=whatsthe411&amp;broadcast"
+          target="_blank"
+          rel="noopener">
+          JOIN THE BROADCAST ↗
+        </a>
+
+        <a
+          class="btn cyan"
+          href="https://vdo.ninja/?scene=0&amp;room=whatsthe411&amp;roomkey=DfmbmuvdavLBPykP"
+          target="_blank"
+          rel="noopener">
+          OPEN GROUP SCENE ↗
+        </a>
+
+        <p>
+          Guest access opens in a separate window.
+          Allow microphone and camera access when prompted.
+        </p>
+
+      </aside>
+
+    </div>
+
+    <div class="broadcast-actions">
+
+      <button class="btn" id="reloadFeed">
+        ↻ REFRESH LIVE FEED
+      </button>
+
+      <button class="btn" id="fullBroadcast">
+        ⛶ FULL SCREEN
+      </button>
+
+      <a
+        class="btn purple"
+        href="https://vdo.ninja/?room=whatsthe411&amp;broadcast"
+        target="_blank"
+        rel="noopener">
+        INVITE A GUEST ↗
+      </a>
+
+    </div>
+
+    <div class="feed-note">
+      CHANNEL 6 BROADCAST NETWORK · POWERED BY VDO.NINJA
+    </div>
+
+  </section>
+
+  <!-- GAME PLAYER -->
+
+  <section class="panel game-player" id="gamePlayer">
+
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">SENSTACK ARCADE</div>
+        <h2 id="playingTitle">NOW PLAYING</h2>
+      </div>
+
+      <span class="eyebrow">GAME STAGE</span>
+    </div>
+
+    <div class="game-screen" id="gameScreen">
+      <iframe
+        id="gameFrame"
+        title="Channel 6 Game Player"
+        allow="fullscreen; autoplay; gamepad"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+    <div class="game-controls">
+
+      <button class="btn primary" id="openGame">
+        OPEN GAME ↗
+      </button>
+
+      <button class="btn cyan" id="fullscreenGame">
+        FULL SCREEN ⛶
+      </button>
+
+      <button class="btn" id="closeGame">
+        CLOSE GAME ✕
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ARCADE LIBRARY -->
+
+  <section class="panel game-section">
+
+    <div class="panel-head">
+      <div>
+        <div class="eyebrow">SENSTACK GAME LIBRARY</div>
+        <h2>THE BATTLE GAMES ARCADE</h2>
+      </div>
+
+      <span class="eyebrow">PLAY NOW</span>
+    </div>
+
+    <div class="game-tools">
+
+      <div class="search-wrap">
+
+        <input
+          type="search"
+          id="gameSearch"
+          class="game-search"
+          placeholder="Search games by name or genre..."
+          autocomplete="off">
+
+        <button
+          type="button"
+          class="clear-search"
+          id="clearSearch"
+          aria-label="Clear search">×</button>
+
+      </div>
+
+      <div class="game-toolbar">
+        <span class="game-count" id="gameCount"></span>
+        <span class="eyebrow">SELECT A GAME</span>
+      </div>
+
+      <div class="category-filters" id="categoryFilters">
+
+        <button class="filter-btn active" data-filter="all">ALL GAMES</button>
+        <button class="filter-btn" data-filter="action">ACTION</button>
+        <button class="filter-btn" data-filter="arcade">ARCADE</button>
+        <button class="filter-btn" data-filter="adventure">ADVENTURE</button>
+        <button class="filter-btn" data-filter="driving">DRIVING</button>
+        <button class="filter-btn" data-filter="sports">SPORTS</button>
+        <button class="filter-btn" data-filter="strategy">STRATEGY</button>
+        <button class="filter-btn" data-filter="horror">HORROR</button>
+        <button class="filter-btn" data-filter="shooter">SHOOTER</button>
+        <button class="filter-btn" data-filter="casual">CASUAL</button>
+
+      </div>
+
+    </div>
+
+    <div class="game-grid" id="gameGrid">
+
+      <button class="game-card"
+        data-title="Opportunity"
+        data-genre="adventure strategy casual"
+        data-url="https://garden-of-terror.vercel.app/Opportunity/">
+        <div class="game-art">OPPORTUNITY</div>
+        <div class="game-info"><b>Opportunity</b><small>Adventure · Strategy</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Bar Rush"
+        data-genre="simulation arcade action"
+        data-url="https://garden-of-terror.vercel.app/barrush/">
+        <div class="game-art">BAR RUSH</div>
+        <div class="game-info"><b>Bar Rush</b><small>Simulation · Arcade</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Basketball"
+        data-genre="sports arcade"
+        data-url="https://garden-of-terror.vercel.app/basketball/">
+        <div class="game-art">BASKETBALL</div>
+        <div class="game-info"><b>Basketball</b><small>Sports</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Bingo"
+        data-genre="casual strategy"
+        data-url="https://garden-of-terror.vercel.app/bingo/">
+        <div class="game-art">BINGO</div>
+        <div class="game-info"><b>Bingo</b><small>Casual · Strategy</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Connect 4"
+        data-genre="strategy casual"
+        data-url="https://garden-of-terror.vercel.app/connect4/">
+        <div class="game-art">CONNECT 4</div>
+        <div class="game-info"><b>Connect 4</b><small>Strategy · Two Player</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Go Home"
+        data-genre="adventure casual"
+        data-url="https://garden-of-terror.vercel.app/get%20home/">
+        <div class="game-art">GO HOME</div>
+        <div class="game-info"><b>Go Home</b><small>Adventure</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Hicksville"
+        data-genre="action shooter arcade"
+        data-url="https://garden-of-terror.vercel.app/hicksville/">
+        <div class="game-art">HICKSVILLE</div>
+        <div class="game-info"><b>Hicksville</b><small>Action · Shooter</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Neon Run"
+        data-genre="arcade action"
+        data-url="https://garden-of-terror.vercel.app/neon-run/">
+        <div class="game-art">NEON RUN</div>
+        <div class="game-info"><b>Neon Run</b><small>Arcade · Runner</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Pothole City"
+        data-genre="driving racing arcade"
+        data-url="https://garden-of-terror.vercel.app/potholecity/">
+        <div class="game-art">POTHOLE CITY</div>
+        <div class="game-info"><b>Pothole City</b><small>Driving · Racing</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Garden of Terror"
+        data-genre="action survival adventure horror"
+        data-url="https://garden-of-terror.vercel.app/sk1/">
+        <div class="game-art">GARDEN OF TERROR</div>
+        <div class="game-info"><b>Garden of Terror</b><small>Action · Survival</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Street Kings"
+        data-genre="driving racing action"
+        data-url="https://garden-of-terror.vercel.app/sk2/">
+        <div class="game-art">STREET KINGS</div>
+        <div class="game-info"><b>Street Kings</b><small>Driving · Racing</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Slots"
+        data-genre="arcade casual"
+        data-url="https://garden-of-terror.vercel.app/slots/">
+        <div class="game-art">SLOTS</div>
+        <div class="game-info"><b>Slots</b><small>Arcade · Casual</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Space Force"
+        data-genre="arcade shooter action"
+        data-url="https://garden-of-terror.vercel.app/space-force/">
+        <div class="game-art">SPACE FORCE</div>
+        <div class="game-info"><b>Space Force</b><small>Arcade · Shooter</small></div>
+      </button>
+
+      <button class="game-card"
+        data-title="Neon Faces Tic Tac Toe"
+        data-genre="strategy casual"
+        data-url="https://garden-of-terror.vercel.app/ttt/">
+        <div class="game-art">NEON FACES</div>
+        <div class="game-info"><b>Neon Faces Tic Tac Toe</b><small>Strategy · Two Player</small></div>
+      </button>
+
+    </div>
+
+    <div class="no-games" id="noGames">
+      NO GAMES FOUND. TRY ANOTHER SEARCH.
+    </div>
+
+  </section>
+
+  <!-- MACK IN THE DARK RADIO -->
+
+  <div class="radio">
+
+    <div class="radio-icon">♪</div>
+
+    <div class="radio-meta">
+      <b>MACK IN THE DARK</b>
+      <small>CHANNEL 6 RADIO · ALWAYS WITH YOU</small>
+    </div>
+
+    <button id="radioToggle" type="button">PLAY</button>
+
+    <label style="font-size:9px;color:var(--muted)">VOL</label>
+
+    <input
+      id="volume"
+      type="range"
+      min="0"
+      max="1"
+      step=".01"
+      value=".7"
+      aria-label="Radio volume">
+
+    <audio
+      id="radioAudio"
+      preload="none"
+      src="https://listen.streamaudio.co/proxy/mackinthedark/stream">
+    </audio>
+
+  </div>
+
+  <footer class="foot">
+    CHANNEL 6 · SENSTACK ARCADE · POWERED BY HOUSE OF MEDIA
+  </footer>
+
+</div>
+
+<script>
+(() => {
+
+  const $ = id => document.getElementById(id);
+
+  // BROADCAST FEED
+
+  const broadcastFeed = $('broadcastFeed');
+
+  $('reloadFeed').addEventListener('click', () => {
+    broadcastFeed.src = broadcastFeed.src;
+  });
+
+  $('fullBroadcast').addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await broadcastFeed.requestFullscreen();
+      }
+    } catch(error) {
+      window.open(
+        'https://vdo.ninja/?scene=0&room=whatsthe411&roomkey=DfmbmuvdavLBPykP',
+        '_blank',
+        'noopener'
+      );
+    }
+  });
+
+  // GAME PLAYER
+
+  const cards = [...document.querySelectorAll('.game-card')];
+  const player = $('gamePlayer');
+  const frame = $('gameFrame');
+  const title = $('playingTitle');
+
+  let selected = null;
+  let activeFilter = 'all';
+
+  function loadGame(card) {
+
+    selected = {
+      title:card.dataset.title,
+      url:card.dataset.url
+    };
+
+    frame.src = selected.url;
+    frame.title = selected.title;
+
+    title.textContent = selected.title.toUpperCase();
+
+    player.classList.add('show');
+
+    cards.forEach(c => {
+      c.classList.toggle('active', c === card);
+    });
+
+    player.scrollIntoView({
+      behavior:'smooth',
+      block:'start'
+    });
+  }
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => loadGame(card));
+  });
+
+  $('closeGame').addEventListener('click', () => {
+    frame.src = 'about:blank';
+    player.classList.remove('show');
+    cards.forEach(c => c.classList.remove('active'));
+    selected = null;
+  });
+
+  $('openGame').addEventListener('click', () => {
+    if (selected) {
+      window.open(selected.url, '_blank', 'noopener');
+    }
+  });
+
+  $('fullscreenGame').addEventListener('click', async () => {
+    if (!selected) return;
+
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else {
+        await frame.requestFullscreen();
+      }
+    } catch(error) {
+      window.open(selected.url, '_blank', 'noopener');
+    }
+  });
+
+  // SEARCH AND FILTERS
+
+  const search = $('gameSearch');
+  const count = $('gameCount');
+  const noGames = $('noGames');
+  const clear = $('clearSearch');
+  const filters = [...document.querySelectorAll('.filter-btn')];
+
+  function filterGames() {
+
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach(card => {
+
+      const name = card.dataset.title.toLowerCase();
+      const genre = card.dataset.genre.toLowerCase();
+
+      const matchesSearch =
+        name.includes(query) || genre.includes(query);
+
+      const matchesFilter =
+        activeFilter === 'all' ||
+        genre.split(/\s+/).includes(activeFilter);
+
+      const matches = matchesSearch && matchesFilter;
+
+      card.hidden = !matches;
+
+      if (matches) visible++;
+    });
+
+    count.textContent =
+      visible + ' OF ' + cards.length + ' GAMES AVAILABLE';
+
+    noGames.classList.toggle('show', visible === 0);
+
+    clear.classList.toggle('show', search.value.length > 0);
+  }
+
+  search.addEventListener('input', filterGames);
+
+  clear.addEventListener('click', () => {
+    search.value = '';
+    search.focus();
+    filterGames();
+  });
+
+  filters.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+      activeFilter = button.dataset.filter;
+
+      filters.forEach(f => {
+        f.classList.toggle('active', f === button);
+      });
+
+      filterGames();
+    });
+
+  });
+
+  // RADIO PLAYER
+
+  const audio = $('radioAudio');
+  const toggle = $('radioToggle');
+  const volume = $('volume');
+
+  audio.volume = Number(volume.value);
+
+  volume.addEventListener('input', () => {
+    audio.volume = Number(volume.value);
+  });
+
+  toggle.addEventListener('click', async () => {
+
+    if (audio.paused) {
+      try {
+        await audio.play();
+      } catch(error) {
+        alert('Radio could not start. Check your connection.');
+      }
+    } else {
+      audio.pause();
+    }
+
+  });
+
+  audio.addEventListener('play', () => {
+    toggle.textContent = 'PAUSE';
+  });
+
+  audio.addEventListener('pause', () => {
+    toggle.textContent = 'PLAY';
+  });
+
+  filterGames();
+
+})();
+</script>
+
+</body>
+</html>
