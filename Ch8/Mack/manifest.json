@@ -1,0 +1,54 @@
+{
+ "canvas": [
+  300,
+  260
+ ],
+ "frames": [
+  "angry",
+  "bored",
+  "confused",
+  "disappointed",
+  "excited",
+  "gesture_open",
+  "gesture_point",
+  "laugh",
+  "look_down",
+  "look_left",
+  "look_right",
+  "look_up",
+  "neutral",
+  "overlay",
+  "profile_left",
+  "profile_right",
+  "sassy",
+  "serious",
+  "skeptical",
+  "smile",
+  "surprise",
+  "talk_a",
+  "talk_b",
+  "talk_c",
+  "talk_d",
+  "talk_e",
+  "thinking",
+  "wink"
+ ],
+ "mouths": [
+  "closed",
+  "mid",
+  "round",
+  "small",
+  "teeth",
+  "wide"
+ ],
+ "paths": {
+  "frames": "frames/{name}.png",
+  "mouths": "mouths/{name}.png"
+ },
+ "mouthByLoudness": [
+  "closed",
+  "small",
+  "mid",
+  "wide"
+ ]
+}
