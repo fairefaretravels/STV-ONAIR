@@ -4,290 +4,188 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101010">
-<meta name="description" content="The Static, an STV Radiomeltdown publication covering technology, music, culture and innovation.">
-<title>The Static | STV Radiomeltdown</title>
+<title>News Story: Coverage from the Floor | THE STATIC — STV Radiomeltdown</title>
+<meta name="description" content="THE STATIC is covering tech convention season: field notes, creator conversations and a closer look at technology, creativity and culture.">
+<link rel="canonical" href="https://radiomeltdown.com/NewsStory">
+<meta property="og:type" content="article">
+<meta property="og:title" content="News Story: Coverage from the Floor | THE STATIC">
+<meta property="og:description" content="Field notes, creator conversations and a closer look at technology, creativity and culture from THE STATIC.">
+<meta property="og:url" content="https://radiomeltdown.com/NewsStory">
+<meta property="og:image" content="https://radiomeltdown.com/SanMack.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="News Story: Coverage from the Floor | THE STATIC">
+<meta name="twitter:description" content="Field notes, creator conversations and a closer look at technology, creativity and culture from THE STATIC.">
+<meta name="twitter:image" content="https://radiomeltdown.com/SanMack.jpg">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
 :root{
-  --bg:#101010;--panel:#181818;--panel2:#202020;--ink:#f4f1eb;
+  --bg:#101010;--panel:#181818;--ink:#f4f1eb;
   --muted:#b8b3aa;--line:#38352f;--red:#e43a3a;--gold:#d3b36b;
-  --max:1180px;
+  --max:1080px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{background:var(--bg);color:var(--ink);font:16px/1.7 "DM Sans",sans-serif}
 a{color:var(--gold);text-decoration:none}
 a:hover{color:#fff}
-button{font:inherit}
 .wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
-header{position:sticky;top:0;z-index:50;background:rgba(16,16,16,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font:900 1.35rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--ink);text-transform:uppercase}
+header{position:sticky;top:0;z-index:50;background:rgba(16,16,16,.96);border-bottom:1px solid var(--line)}
+.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font:900 1.3rem/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;color:var(--ink);text-transform:uppercase}
 .brand span{color:var(--red)}
-.menu-toggle{display:none;background:transparent;color:var(--ink);border:1px solid var(--line);padding:8px 12px;cursor:pointer}
-.nav-links{display:flex;align-items:center;gap:25px;list-style:none}
+.nav-links{display:flex;gap:24px;list-style:none;flex-wrap:wrap}
 .nav-links a{font:700 .78rem "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.nav-links a:hover,.nav-links a:focus{color:var(--gold)}
-.nav-links .senstack-link{color:var(--bg);background:var(--gold);padding:10px 14px}
-.hero{min-height:490px;display:flex;align-items:flex-end;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:
- linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.60) 55%,rgba(0,0,0,.25)),
- radial-gradient(ellipse at 78% 20%,#4b2727 0%,#1c1c1c 35%,#101010 75%)}
+.nav-links a:hover{color:var(--gold)}
+.hero{position:relative;padding:96px 0 80px;border-bottom:1px solid var(--line);overflow:hidden;background:
+ linear-gradient(90deg,rgba(0,0,0,.94),rgba(0,0,0,.62) 60%,rgba(0,0,0,.3)),
+ radial-gradient(ellipse at 80% 20%,#4b2727 0%,#1c1c1c 35%,#101010 75%)}
 .hero:after{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.08) 4px)}
-.hero-content{position:relative;z-index:1;padding:80px 0 64px;max-width:760px}
-.eyebrow,.kicker{font:700 .72rem "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-h1,h2,h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;line-height:1.05}
-h1{font-size:clamp(4rem,10vw,7.5rem);font-weight:900;letter-spacing:-.02em;margin:14px 0}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.kicker{font:700 .72rem "Barlow Condensed",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.tag{display:inline-block;background:var(--red);color:#fff;font:800 .75rem "Barlow Condensed",sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;margin-bottom:18px}
+h1,h2,h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;line-height:1.02}
+h1{font-size:clamp(3.4rem,9vw,6.6rem);font-weight:900;letter-spacing:-.02em;margin-bottom:18px}
 h1 span{color:var(--red)}
-.hero p{max-width:650px;color:#d0cbc2;font-size:1.05rem}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border:1px solid var(--gold);color:var(--gold);font:800 .78rem "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.lede{max-width:640px;color:#d0cbc2;font-size:1.08rem}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:11px 20px;border:1px solid var(--gold);color:var(--gold);font:800 .8rem "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
 .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#151515}
-.btn:hover{transform:translateY(-2px);background:#fff;border-color:#fff;color:#111}
-section{padding:70px 0}
-.section-head{margin-bottom:28px}
-.section-head .kicker{margin-bottom:8px}
-.section-head h2{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:900}
-.section-head p{color:var(--muted);max-width:680px;margin-top:10px}
-.rule{width:54px;height:3px;background:var(--red);margin-top:17px}
-.masthead{background:var(--panel);border:1px solid var(--line);padding:25px 28px;margin-bottom:42px;display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
-.masthead h2{font:700 clamp(2rem,4vw,3rem)/1.05 "Playfair Display",serif;text-transform:none}
-.masthead p{color:var(--muted);font-size:.92rem}
-.mast-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:.83rem;color:var(--muted)}
-.mast-meta strong{color:var(--ink);font-weight:600}
-.topic-line{border-top:1px solid var(--line);margin-top:18px;padding-top:15px;color:var(--gold);font-size:.78rem;letter-spacing:.06em}
-.articles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-.article-card{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
-.article-card.feature{grid-column:1/-1;display:grid;grid-template-columns:1.05fr 1fr}
-.article-media{background:#090909;min-height:220px;position:relative}
-.article-media iframe{width:100%;height:100%;min-height:250px;border:0;display:block}
-.article-copy{padding:25px;display:flex;flex-direction:column;align-items:flex-start}
-.article-copy h3{font-size:1.75rem;margin:8px 0 12px}
-.article-copy p{color:#d0cbc2;font-size:.94rem;line-height:1.8}
-.meta{color:var(--muted);font-size:.75rem;letter-spacing:.06em;margin:14px 0 18px}
-.read-link{margin-top:auto;display:inline-flex;border-bottom:1px solid var(--gold);padding:5px 0;color:var(--gold);font:700 .78rem "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
-.read-link:hover{color:#fff;border-color:#fff}
-.reading{background:#f4f1eb;color:#222;margin-top:48px;padding:clamp(24px,5vw,54px);border-radius:2px}
-.reading .kicker{color:#8c2424}
-.reading h2{font:700 clamp(2rem,4vw,3.1rem)/1.15 "Playfair Display",serif;text-transform:none;color:#151515;margin:10px 0}
-.byline{color:#68645d;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid #d3cec4;padding-bottom:18px;margin-bottom:24px}
-.reading h3{font-size:1.45rem;color:#171717;margin:26px 0 10px}
-.reading p{font-size:1rem;line-height:1.95;color:#333;margin:0 0 18px;max-width:850px}
-.reading blockquote{font:italic 1.25rem/1.6 "Playfair Display",serif;border-left:4px solid #a47c34;padding:10px 0 10px 20px;margin:24px 0;color:#29251e;max-width:850px}
-.reading .also{border-top:1px solid #d3cec4;margin-top:28px;padding-top:20px}
-.also-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
-.also-item{border-top:2px solid #222;padding-top:10px}
-.also-item strong{display:block;color:#222}
-.also-item span{font-size:.88rem;color:#666}
-.video-section{background:#151515;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.video-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
-.video-frame{position:relative;aspect-ratio:16/9;background:#000}
-.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.8rem}
-.footer-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-footer .brand{font-size:1.1rem}
-footer a{color:var(--gold)}
+.btn:hover{background:#fff;border-color:#fff;color:#111;transform:translateY(-2px)}
+section{padding:72px 0}
+.head{margin-bottom:30px}
+.head h2{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:900;margin-top:8px}
+.rule{width:54px;height:3px;background:var(--red);margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--gold);padding:26px}
+.card h3{font-size:1.6rem;margin:10px 0 10px}
+.card p{color:#d0cbc2;font-size:.95rem}
+.split{background:#f4f1eb;color:#222;padding:clamp(28px,5vw,56px)}
+.split .kicker{color:#8c2424}
+.split h2{font:700 clamp(2rem,4vw,3rem)/1.15 "Playfair Display",serif;text-transform:none;color:#151515;margin:10px 0 18px}
+.split p{color:#333;max-width:760px;margin-bottom:16px}
+.editor{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
+.editor-card{background:var(--panel);border:1px solid var(--line);padding:30px}
+.editor-card h3{font-size:2rem;margin:8px 0 14px}
+.editor-card p{color:#d0cbc2}
+.cta{text-align:center;border-top:1px solid var(--line);background:var(--panel)}
+.cta h2{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900}
+.cta p{color:var(--muted);max-width:560px;margin:14px auto 26px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.8rem}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+footer .brand{font-size:1.05rem}
 @media(max-width:760px){
- .wrap{width:min(100% - 30px,var(--max))}
- .menu-toggle{display:block}
- .nav{height:64px}
- .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:#151515;border-bottom:1px solid var(--line);padding:16px 22px 22px;flex-direction:column;align-items:stretch;gap:0}
- .nav-links.open{display:flex}
- .nav-links li a{display:block;padding:13px 4px;border-bottom:1px solid var(--line)}
- .nav-links .senstack-link{margin-top:12px;text-align:center;border:0}
- .hero{min-height:470px}
- .hero-content{padding:70px 0 48px}
- section{padding:52px 0}
- .masthead{grid-template-columns:1fr;padding:22px}
- .articles{grid-template-columns:1fr}
- .article-card.feature{grid-column:auto;display:flex}
- .article-media iframe{min-height:220px}
- .video-layout{grid-template-columns:1fr;gap:22px}
- .also-grid{grid-template-columns:1fr}
+  .wrap{width:min(100% - 32px,var(--max))}
+  .nav{height:auto;padding:14px 0;flex-direction:column;align-items:flex-start}
+  .nav-links{gap:16px}
+  .hero{padding:64px 0 56px}
+  section{padding:52px 0}
+  .grid{grid-template-columns:1fr}
+  .editor{grid-template-columns:1fr;gap:24px}
+  .btn{width:100%;justify-content:center}
 }
 </style>
 </head>
 <body>
 <header>
- <div class="wrap nav">
-  <a class="brand" href="#top">STV <span>RADIO</span>MELTDOWN</a>
-  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">MENU ☰</button>
-  <ul class="nav-links" id="navLinks">
-   <li><a href="#about">About</a></li>
-   <li><a href="#coverage">Coverage</a></li>
-   <li><a href="#issues">Articles</a></li>
-   <li><a href="#watch">Watch</a></li>
-   <li><a class="senstack-link" href="/senstack-1">SENSTACK | Build Young Millionaires</a></li>
-  </ul>
- </div>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">STV <span>RADIO</span>MELTDOWN</a>
+    <ul class="nav-links">
+      <li><a href="index.html">The Static</a></li>
+      <li><a href="index.html#issues">Articles</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="mailto:press@radiomeltdown.com">Contact</a></li>
+    </ul>
+  </div>
 </header>
 
-<main id="top">
- <section class="hero">
-  <div class="wrap hero-content">
-   <div class="eyebrow">An STV Radiomeltdown Publication · Lithonia, Georgia</div>
-   <h1>THE <span>STATIC</span></h1>
-   <p>Technology, music, culture and the ideas shaping what comes next. Independent editorial coverage, conversations with creators, and a closer look at innovation across creative industries.</p>
-   <div class="actions">
-    <a class="btn primary" href="#issues">Explore the Articles</a>
-    <a class="btn gold" href="/senstack-1">SENSTACK · Build Young Millionaires</a>
-   </div>
-  </div>
- </section>
-
- <section id="about">
-  <div class="wrap">
-   <div class="masthead">
-    <div>
-     <div class="kicker">Publication Masthead</div>
-     <h2>The Static</h2>
-     <div class="mast-meta">
-      <span><strong>Founder &amp; Editor:</strong> Saneca Mack</span>
-      <span><strong>Publisher:</strong> STV Radiomeltdown</span>
-      <span><strong>Based in:</strong> Lithonia, Georgia</span>
-     </div>
+<main>
+  <section class="hero" style="padding:96px 0 80px">
+    <div class="wrap hero-content">
+      <span class="tag">News Story · Coverage Desk</span>
+      <div class="kicker">THE STATIC · An STV Radiomeltdown Publication</div>
+      <h1>Coverage <span>from the Floor</span></h1>
+      <p class="lede">THE STATIC is heading into the room where technology, creativity and culture meet. Expect field notes, creator conversations and a closer look at the ideas and tools shaping what comes next.</p>
+      <div class="actions">
+        <a class="btn primary" href="index.html#issues">Read the Archive</a>
+        <a class="btn gold" href="mailto:press@radiomeltdown.com">Pitch a Story</a>
+      </div>
     </div>
-    <div>
-     <p>The Static is an independent digital publication exploring emerging technology, entertainment, music and culture. Founded and edited by Saneca Mack, the publication features editorial articles, interviews and research-led coverage of developments affecting creators, businesses and audiences.</p>
-     <div class="topic-line">Independent reporting · Editorial features · Industry conversations</div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head">
+        <div class="kicker">What to Expect</div>
+        <h2>Inside the Coverage</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="kicker">01 · Field Notes</div>
+          <h3>On the Ground</h3>
+          <p>Observations from the show floor: the products, panels and people that define the conversation.</p>
+        </article>
+        <article class="card">
+          <div class="kicker">02 · Conversations</div>
+          <h3>Creators &amp; Builders</h3>
+          <p>Interviews with the artists, developers and founders working at the edge of technology and culture.</p>
+        </article>
+        <article class="card">
+          <div class="kicker">03 · Analysis</div>
+          <h3>What It Means</h3>
+          <p>Plain-language reporting on where emerging technology is heading and how it affects creative work.</p>
+        </article>
+      </div>
     </div>
-   </div>
-   <div class="section-head" id="coverage">
-    <div class="kicker">Editorial Focus</div>
-    <h2>Where Culture Meets Innovation</h2>
-    <div class="rule"></div>
-    <p>Coverage areas include the technology behind creative work, new platforms, digital experiences and the businesses building what comes next.</p>
-   </div>
-   <div class="articles">
-    <article class="article-card"><div class="article-copy"><div class="kicker">01 · Technology</div><h3>Artificial Intelligence</h3><p>AI, creative tools, digital production and the changing relationship between technology and human creativity.</p></div></article>
-    <article class="article-card"><div class="article-copy"><div class="kicker">02 · Creative Industries</div><h3>Fashion &amp; Beauty Tech</h3><p>Technology changing design, personal care, retail, product discovery and the consumer experience.</p></div></article>
-    <article class="article-card"><div class="article-copy"><div class="kicker">03 · Interactive Media</div><h3>Gaming &amp; Esports</h3><p>Games, interactive entertainment, immersive experiences and the tools powering new forms of play.</p></div></article>
-    <article class="article-card"><div class="article-copy"><div class="kicker">04 · Experiences</div><h3>Travel &amp; Tourism</h3><p>Travel innovation, hospitality technology and the platforms changing how people explore the world.</p></div></article>
-   </div>
-  </div>
- </section>
+  </section>
 
- <section id="issues">
-  <div class="wrap">
-   <div class="section-head">
-    <div class="kicker">The Editorial Archive</div>
-    <h2>Selected Issues &amp; Features</h2>
-    <div class="rule"></div>
-    <p>Published features and interviews from The Static. Select a story to read or watch the related coverage.</p>
-   </div>
-
-   <div class="articles">
-    <article class="article-card feature">
-     <div class="article-media"><iframe src="https://www.youtube.com/embed/En3IgstEmcU" title="Tony Green at Vinyl Fest 2026" loading="lazy" allowfullscreen></iframe></div>
-     <div class="article-copy"><div class="kicker">Issue 02 · Cover Interview · May 2026</div><h3>Tony Green at Vinyl Fest 2026</h3><p>A conversation about Detroit music history and the bass player whose work helped shape the sound of G-Funk. Featuring Tony T Money Green and his work with The Dramatics and Death Row Records.</p><div class="meta">Detroit, Michigan · Exclusive Interview</div><a class="read-link" href="/NewsStory">Explore the Issue →</a></div>
-    </article>
-
-    <article class="article-card">
-     <div class="article-media"><iframe src="https://www.youtube.com/embed/PZvK-o7g5mY?rel=0" title="Professor Griff interview" loading="lazy" allowfullscreen></iframe></div>
-     <div class="article-copy"><div class="kicker">Interview · June 2026</div><h3>Professor Griff</h3><p>A conversation about music, culture, education and the ideas that have shaped his work across decades.</p><div class="meta">The Static · STV Radiomeltdown</div><a class="read-link" href="/TheStatic-Griff/">Read the Interview →</a></div>
-    </article>
-
-    <article class="article-card">
-     <div class="article-media"><iframe src="https://www.youtube.com/embed/videoseries?list=PLQ9p6GARi5fDbBC-zfAVIv3-C64qefM_H&rel=0" title="DJ Mackinthedark playlist" loading="lazy" allowfullscreen></iframe></div>
-     <div class="article-copy"><div class="kicker">Artist Spotlight</div><h3>DJ Mackinthedark</h3><p>An artist feature exploring Detroit roots, independent music and a sound that moves across genres.</p><div class="meta">Artist Spotlight · The Static</div><a class="read-link" href="https://youtube.com/playlist?list=PLQ9p6GARi5fDOm7LUB_cHacebHMEog_a4&si=2pluj-DriIH-Ck2x" target="_blank" rel="noopener">Watch the Playlist →</a></div>
-    </article>
-
-    <article class="article-card">
-     <div class="article-media"><iframe src="https://www.youtube.com/embed/videoseries?list=PLQ9p6GARi5fD6uTCIuUC17ZQA7KN_wkm4&rel=0" title="Rick James deep cuts playlist" loading="lazy" allowfullscreen></iframe></div>
-     <div class="article-copy"><div class="kicker">Music Archive · Deep Cuts</div><h3>Lost in the Sauce: Rick James</h3><p>A curated look at lesser-known tracks and overlooked corners of Rick James' catalog.</p><div class="meta">The Static · Music Archive</div></div>
-    </article>
-
-    <article class="article-card">
-     <div class="article-copy"><div class="kicker">Music &amp; Technology · Issue 01</div><h3>Same Song, Different Verse</h3><p>AI music has musicians asking whether technology is changing the definition of creativity. The debate has a history, from synthesizers to today's generative tools.</p><div class="meta">The Static · 8-minute read</div><a class="read-link" href="#ai-music-story">Read the Feature →</a></div>
-    </article>
-
-    <article class="article-card">
-     <div class="article-copy"><div class="kicker">Artist Feature · AI Music</div><h3>Brass Earthling</h3><p>An exploration of AI-assisted music, human direction and the process of building an artist project with emerging creative technology.</p><div class="meta">Music &amp; Technology · 2026</div><a class="read-link" href="/artists/senecamack/">Explore the Artist →</a></div>
-    </article>
-
-    <article class="article-card">
-     <div class="article-copy"><div class="kicker">Archive Feature · Detroit</div><h3>The Switchblades</h3><p>A look back at a Detroit band and the sound, style and creative energy that became part of its story.</p><div class="meta">The Static · Archive</div><a class="read-link" href="/Theswitchblades-Article/">Read the Story →</a></div>
-    </article>
-
-    <article class="article-card">
-     <div class="article-copy"><div class="kicker">Feature</div><h3>Emil Gordon Sr.</h3><p>A closer look at the person, story and work behind a name connected to the STV creative archive.</p><div class="meta">The Static · STV Radiomeltdown</div><a class="read-link" href="/TheStatic-emilgordonsr/">Read the Feature →</a></div>
-    </article>
-   </div>
-
-   <article class="reading" id="ai-music-story">
-    <div class="kicker">Issue 01 · Cover Story · Music &amp; Technology</div>
-    <h2>Same Song, Different Verse: AI Music and the Ghost of the Synthesizer Wars</h2>
-    <div class="byline">By Saneca Mack · The Static · STV Radiomeltdown</div>
-    <p>Musicians are challenging the growing use of artificial intelligence in music. The debate raises difficult questions about authorship, consent, originality and the value of human creative work.</p>
-    <blockquote>Every new creative technology forces the industry to reconsider where the tool ends and the artist begins.</blockquote>
-    <p>This is not the first time musicians have questioned a new technology. In the early 1980s, synthesizers sparked arguments about whether electronic instruments could belong in traditional music-making. Some artists and industry groups resisted the change; others used the technology to create sounds that became central to modern popular music.</p>
-    <p>Today's AI tools make the debate more complicated. They can help creators experiment, develop ideas and produce material, but they also raise questions about training data, permission, compensation and transparency. The central issue is not simply whether a machine can make music. It is how people choose to use these tools, who benefits, and whether the rights of working artists are respected.</p>
-    <h3>The question now</h3>
-    <p>Is AI another instrument in the creative process, or does it change the process itself? The answer will depend on the tools, the people using them and the standards the industry chooses to establish.</p>
-    <div class="also">
-     <div class="kicker">Related Coverage</div>
-     <div class="also-grid">
-      <div class="also-item"><strong>AI-assisted artists</strong><span>How new tools are changing independent music production.</span></div>
-      <div class="also-item"><strong>Human creativity</strong><span>Authorship, originality and the value of creative direction.</span></div>
-      <div class="also-item"><strong>Music technology</strong><span>From synthesizers to generative systems.</span></div>
-      <div class="also-item"><strong>Industry responsibility</strong><span>Consent, transparency and fair compensation.</span></div>
-     </div>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="split">
+        <div class="kicker">Why This Coverage</div>
+        <h2>Technology, creativity and culture in one conversation.</h2>
+        <p>THE STATIC is an independent editorial publication. Our reporting connects the tools people build with the work they make and the audiences who respond to it.</p>
+        <p>Follow the coverage here as it publishes. Each story will appear in the archive with its own byline and date.</p>
+      </div>
     </div>
-   </article>
+  </section>
 
-   <article class="reading" style="margin-top:22px">
-    <div class="kicker">Issue 02 · Cover Story · Detroit</div>
-    <h2>The Bass Line That Built G-Funk: Tony T Money Green and the Detroit Sound</h2>
-    <div class="byline">The Static · STV Radiomeltdown · May 2026</div>
-    <p>Detroit's musical legacy reaches far beyond the city's best-known scenes. Bassist Tony T Money Green's career connects the sound of The Dramatics, Parliament and the production culture surrounding Death Row Records.</p>
-    <p>Green's work is part of a wider story about the musicians whose playing, arranging and collaboration helped shape recordings that later became foundational to hip-hop and G-Funk. His experience offers a view of music history from the musicians' side of the studio.</p>
-    <p>This feature accompanies The Static's interview coverage from Vinyl Fest 2026.</p>
-    <a class="read-link" href="/NewsStory">Visit the Publication Archive →</a>
-   </article>
-  </div>
- </section>
+  <section>
+    <div class="wrap editor">
+      <div>
+        <div class="kicker">The Editor</div>
+        <h2 style="font-size:clamp(2rem,4.5vw,3rem);font-weight:900;margin-top:8px">Saneca Mack</h2>
+        <div class="rule"></div>
+      </div>
+      <div class="editor-card">
+        <div class="kicker">Founder &amp; Editor, THE STATIC</div>
+        <h3>Saneca Mack</h3>
+        <p>Saneca Mack is a media founder and digital creator whose work spans independent publishing, entertainment media and interactive digital projects. As Founder and Editor of THE STATIC, she brings technology, creativity and culture into the same editorial conversation.</p>
+        <p style="margin-top:18px"><a href="about.html">Read the full About page →</a></p>
+      </div>
+    </div>
+  </section>
 
- <section class="video-section" id="watch">
-  <div class="wrap video-layout">
-   <div>
-    <div class="kicker">On Air</div>
-    <h2 style="font-size:clamp(2.3rem,5vw,3.8rem);margin:10px 0">The Static<br>On Demand</h2>
-    <p style="color:var(--muted);margin:16px 0 22px">Interviews, artist features and selected programming from STV Radiomeltdown.</p>
-    <a class="btn primary" href="https://radiomeltdown.com" target="_blank" rel="noopener">Listen Live</a>
-   </div>
-   <div class="video-frame">
-    <iframe src="https://www.youtube.com/embed/videoseries?list=PLQ9p6GARi5fDbBC-zfAVIv3-C64qefM_H&rel=0" title="The Static video archive" loading="lazy" allowfullscreen></iframe>
-   </div>
-  </div>
- </section>
-
- <section>
-  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:28px">
-   <div><div class="kicker">Education · Entrepreneurship · Ownership</div><h2 style="font-size:clamp(2rem,4vw,3rem);margin-top:7px">SENSTACK</h2><p style="color:var(--muted);margin-top:8px">Building young millionaires through strategy, execution and opportunity.</p></div>
-   <a class="btn gold" href="/senstack-1">Explore SENSTACK →</a>
-  </div>
- </section>
+  <section class="cta">
+    <div class="wrap">
+      <div class="kicker">Stay Tuned</div>
+      <h2>Follow the Coverage</h2>
+      <p>For interviews, press inquiries and story tips, reach the editorial desk directly.</p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn primary" href="index.html">Back to THE STATIC</a>
+        <a class="btn gold" href="mailto:press@radiomeltdown.com">press@radiomeltdown.com</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
- <div class="wrap footer-row">
-  <a class="brand" href="#top">STV <span>RADIO</span>MELTDOWN</a>
-  <span>The Static · An STV Radiomeltdown Publication · Lithonia, Georgia</span>
-  <a href="https://radiomeltdown.com" target="_blank" rel="noopener">Listen Live</a>
-  <span>© 2026 STV Radiomeltdown</span>
- </div>
+  <div class="wrap footer-row">
+    <a class="brand" href="index.html">STV <span>RADIO</span>MELTDOWN</a>
+    <span>The Static · An STV Radiomeltdown Publication · Lithonia, Georgia</span>
+    <span>© 2026 STV Radiomeltdown</span>
+  </div>
 </footer>
-<script>
-const menuToggle=document.getElementById('menuToggle');
-const navLinks=document.getElementById('navLinks');
-menuToggle.addEventListener('click',()=>{
- const open=navLinks.classList.toggle('open');
- menuToggle.setAttribute('aria-expanded',String(open));
-});
-navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
- navLinks.classList.remove('open');
- menuToggle.setAttribute('aria-expanded','false');
-}));
-</script>
 </body>
 </html>
