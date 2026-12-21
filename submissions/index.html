@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Submit Your Music | Radio Meltdown</title>
+<meta name="description" content="Submit your music to Radio Meltdown for free. Independent artists welcome. Email press@radiomeltdown.com or text 470-774-2370.">
+<meta name="theme-color" content="#080808">
+<style>
+:root {
+  --black:#080808;
+  --ink:#141414;
+  --white:#fff;
+  --gray:#b3b3b3;
+  --line:#303030;
+  --red:#e50914;
+  --glow:rgba(229,9,20,.45);
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Arial,Helvetica,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--black);
+  color:var(--white);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid white;outline-offset:4px}
+/* HEADER */
+.topbar{
+  position:absolute;
+  top:0;left:0;right:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:22px 4vw;
+  background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);
+}
+.logo{
+  font-family:var(--serif);
+  font-size:clamp(19px,3vw,27px);
+  letter-spacing:1px;
+  color:white;
+  text-shadow:0 0 14px var(--glow);
+}
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.nav-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 17px;
+  border:1px solid white;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  transition:.2s;
+}
+.nav-btn:hover{
+  background:white;
+  color:black;
+}
+.nav-btn.live{
+  background:var(--red);
+  border-color:var(--red);
+  box-shadow:0 0 15px var(--glow);
+}
+.live-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:white;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{
+  50%{opacity:.3}
+}
+/* HERO */
+.hero{
+  position:relative;
+  min-height:720px;
+  min-height:100svh;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:#080808;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,.94) 0%,
+      rgba(0,0,0,.79) 48%,
+      rgba(0,0,0,.30) 100%
+    ),
+    linear-gradient(
+      0deg,
+      #080808 0%,
+      transparent 40%
+    ),
+    url("subphoto.PNG") center center/cover no-repeat;
+  z-index:0;
+}
+.hero-content{
+  position:relative;
+  z-index:2;
+  max-width:1100px;
+  width:100%;
+  margin:auto;
+  padding:140px 5vw 100px;
+}
+.eyebrow{
+  color:var(--red);
+  font-weight:bold;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:13px;
+}
+.hero h1{
+  font-family:var(--serif);
+  font-weight:normal;
+  font-size:clamp(48px,8vw,94px);
+  line-height:1.02;
+  margin:18px 0;
+  max-width:750px;
+}
+.hero .lead{
+  font-size:clamp(17px,2vw,22px);
+  color:#e6e6e6;
+  max-width:600px;
+  margin-bottom:30px;
+}
+.cta-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:55px;
+  padding:14px 27px;
+  font-size:15px;
+  font-weight:bold;
+  border:2px solid transparent;
+  transition:.2s;
+  cursor:pointer;
+}
+.btn.primary{
+  background:var(--red);
+  color:white;
+  box-shadow:0 0 20px var(--glow);
+}
+.btn.primary:hover{
+  background:#ff202b;
+  transform:translateY(-2px);
+}
+.btn.secondary{
+  border-color:white;
+  color:white;
+  background:rgba(0,0,0,.45);
+}
+.btn.secondary:hover{
+  background:white;
+  color:black;
+}
+.fine{
+  color:var(--gray);
+  font-size:13px;
+  margin-top:18px;
+}
+/* CONTENT */
+.rows{
+  max-width:1150px;
+  margin:auto;
+  padding:65px 4vw 25px;
+}
+.row-title{
+  font-family:var(--serif);
+  font-size:clamp(27px,4vw,37px);
+  font-weight:normal;
+  margin:0 0 24px;
+}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-bottom:75px;
+}
+.step{
+  background:var(--ink);
+  border:1px solid var(--line);
+  padding:30px 25px;
+  border-radius:5px;
+  transition:.25s;
+}
+.step:hover{
+  border-color:var(--red);
+  transform:translateY(-4px);
+  box-shadow:0 0 22px var(--glow);
+}
+.num{
+  font-family:var(--serif);
+  font-size:46px;
+  color:var(--red);
+  line-height:1;
+  margin-bottom:14px;
+}
+.step h3{
+  margin:0 0 8px;
+  font-size:20px;
+}
+.step p{
+  color:var(--gray);
+  font-size:15px;
+  margin:0;
+}
+/* CONTACT */
+.contact{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-bottom:75px;
+}
+.contact a{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:165px;
+  padding:28px;
+  background:linear-gradient(135deg,#1b1b1b,#0e0e0e);
+  border:1px solid var(--line);
+  border-radius:5px;
+  transition:.2s;
+}
+.contact a:hover{
+  background:white;
+  color:black;
+}
+.contact small{
+  color:var(--red);
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.contact strong{
+  font-family:var(--serif);
+  font-size:clamp(19px,2.5vw,25px);
+  font-weight:normal;
+  overflow-wrap:anywhere;
+}
+.contact span{
+  color:var(--gray);
+  font-size:14px;
+  margin-top:6px;
+}
+.contact a:hover span{color:#333}
+/* SUBMISSION CHECKLIST */
+.list{
+  list-style:none;
+  padding:0;
+  margin:0 0 75px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px 24px;
+}
+.list li{
+  position:relative;
+  padding:16px 0 16px 28px;
+  border-bottom:1px solid var(--line);
+  color:#e6e6e6;
+}
+.list li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:24px;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--red);
+}
+/* FINAL CTA */
+.final{
+  text-align:center;
+  padding:85px 4vw;
+  background:linear-gradient(180deg,transparent,rgba(229,9,20,.12));
+  border-top:1px solid var(--line);
+}
+.final h2{
+  font-family:var(--serif);
+  font-size:clamp(32px,5vw,54px);
+  font-weight:normal;
+  margin:0 0 14px;
+}
+.final p{
+  color:var(--gray);
+  max-width:55ch;
+  margin:0 auto 30px;
+}
+/* FOOTER */
+footer{
+  padding:35px 4vw;
+  border-top:1px solid var(--line);
+  text-align:center;
+  color:var(--gray);
+  font-size:14px;
+}
+footer a{
+  color:white;
+  text-decoration:underline;
+  margin:0 10px;
+}
+footer p{margin:8px 0}
+.footer-actions{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  margin:20px 0;
+}
+/* MOBILE */
+@media(max-width:760px){
+  .topbar{
+    padding:16px 18px;
+    flex-wrap:wrap;
+  }
+  .nav-actions{gap:6px}
+  .nav-btn{
+    padding:9px 10px;
+    font-size:10px;
+  }
+  .hero{min-height:720px}
+  .hero::before{
+    background:
+      linear-gradient(
+        90deg,
+        rgba(0,0,0,.91),
+        rgba(0,0,0,.58)
+      ),
+      linear-gradient(0deg,#080808 0%,transparent 65%),
+      url("subphoto.PNG") center/cover no-repeat;
+  }
+  .hero-content{
+    padding:150px 22px 65px;
+  }
+  .cta-row{flex-direction:column}
+  .cta-row .btn{width:100%}
+  .steps,.contact,.list{
+    grid-template-columns:1fr;
+  }
+  .rows{padding:45px 20px 10px}
+  .final{padding:60px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">RADIO MELTDOWN</div>
+  <nav class="nav-actions">
+    <a class="nav-btn live"
+       href="https://listen.streamaudio.co/proxy/mackinthedark/stream"
+       target="_blank" rel="noopener">
+       <span class="live-dot"></span>
+       Listen Live
+    </a>
+    <a class="nav-btn"
+       href="https://radiomeltdown.com/">
+       Back to Station
+    </a>
+  </nav>
+</header>
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">Independent Music · Global Reach</span>
+    <h1>Your music.<br>On the air.</h1>
+    <p class="lead">
+      Radio Meltdown is looking for independent artists.
+      Send us your music for free and get heard on a station
+      built for independent voices.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary"
+         href="mailto:press@radiomeltdown.com?subject=Music%20Submission">
+         Submit Your Music Free
+      </a>
+      <a class="btn secondary"
+         href="sms:+14707742370?&body=RADIO">
+         Text RADIO to 470-774-2370
+      </a>
+    </div>
+    <p class="fine">Submitting is free. No fees. No catch.</p>
+  </div>
+</section>
+<main class="rows">
+  <h2 class="row-title">How to Submit</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="num">01</div>
+      <h3>Get Your Music Ready</h3>
+      <p>
+        Select your best tracks. Include your artist name,
+        song titles and a short biography.
+      </p>
+    </div>
+    <div class="step">
+      <div class="num">02</div>
+      <h3>Send It to Us</h3>
+      <p>
+        Email your music, streaming links and artist
+        information to our submissions team.
+      </p>
+    </div>
+    <div class="step">
+      <div class="num">03</div>
+      <h3>Get Considered</h3>
+      <p>
+        Our music team reviews submissions for potential
+        airplay and Artist Spotlight opportunities.
+      </p>
+    </div>
+  </div>
+  <h2 class="row-title">Get in Touch</h2>
+  <div class="contact">
+    <a href="mailto:press@radiomeltdown.com?subject=Music%20Submission">
+      <small>Music Submissions</small>
+      <strong>press@radiomeltdown.com</strong>
+      <span>Send tracks, links and your artist bio.</span>
+    </a>
+    <a href="sms:+14707742370?&body=RADIO">
+      <small>Artist Relations</small>
+      <strong>470-774-2370</strong>
+      <span>Call or text Mack about submitting your music.</span>
+    </a>
+  </div>
+  <h2 class="row-title">What to Send</h2>
+  <ul class="list">
+    <li>Your best 1 to 3 tracks</li>
+    <li>Your artist or group name</li>
+    <li>A short artist biography</li>
+    <li>Links to your streaming profiles</li>
+    <li>Your contact email and phone number</li>
+    <li>Your city and country</li>
+  </ul>
+</main>
+<section class="final">
+  <h2>Ready to Be Heard?</h2>
+  <p>
+    Your next listener could be anywhere in the world.
+    Introduce your music to Radio Meltdown.
+  </p>
+  <div class="cta-row" style="justify-content:center">
+    <a class="btn primary"
+       href="mailto:press@radiomeltdown.com?subject=Music%20Submission">
+       Submit Your Music Free
+    </a>
+    <a class="btn secondary"
+       href="https://radiomeltdown.com/">
+       Back to Radio Meltdown
+    </a>
+  </div>
+</section>
+<footer>
+  <p>
+    <strong style="color:white;font-family:var(--serif);font-size:21px;">
+      RADIO MELTDOWN
+    </strong>
+  </p>
+  <p>Independent voices. Different frequency.</p>
+  <div class="footer-actions">
+    <a href="https://listen.streamaudio.co/proxy/mackinthedark/stream"
+       target="_blank" rel="noopener">
+       Listen Live
+    </a>
+    <a href="https://radiomeltdown.com/">
+       Radio Station
+    </a>
+    <a href="mailto:press@radiomeltdown.com">
+       Contact
+    </a>
+  </div>
+  <p>
+    &copy; <span id="year"></span> Radio Meltdown
+  </p>
+</footer>
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+</body>
+</html>
