@@ -102,7 +102,16 @@ img { max-width: 100%; height: auto; }
   border-right: 1px solid var(--line);
 }
 .main-nav a:last-child { border-right: 0; }
-.main-nav a:hover { background: var(--white); color: #000; }
+.main-nav a:hover { background: var(--white); color: #000; animation: none; }
+.main-nav a {
+  box-shadow: 0 0 8px rgba(255,255,255,.35), inset 0 0 8px rgba(255,255,255,.12);
+  text-shadow: 0 0 6px rgba(255,255,255,.6);
+  animation: navGlow 2.4s ease-in-out infinite;
+}
+@keyframes navGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(255,255,255,.35), inset 0 0 8px rgba(255,255,255,.12); text-shadow: 0 0 6px rgba(255,255,255,.6); }
+  50% { box-shadow: 0 0 22px rgba(255,59,48,.75), inset 0 0 12px rgba(255,59,48,.35); text-shadow: 0 0 12px rgba(255,59,48,.9); }
+}
 
 /* SECTIONS */
 .section {
@@ -191,6 +200,7 @@ img { max-width: 100%; height: auto; }
   pointer-events: none;
 }
 .promo-slide.on { opacity: 1; pointer-events: auto; }
+.promo-slide iframe { width: 100%; height: 100%; border: 0; display: block; }
 .promo-slide img, .promo-slide video {
   display: block;
   width: 100%; height: 100%;
@@ -541,6 +551,7 @@ document.getElementById("currentYear").textContent = new Date().getFullYear();
    type: "img" or "video" | label: heading shown above the promo
    secs: how long an image/GIF stays up (videos play to the end) */
 const PROMOS = [
+  { type: "youtube", src: "https://www.youtube.com/embed/r23yWAB7HzI?rel=0", label: "Featured video", alt: "Radio Meltdown featured YouTube video", secs: 30 },
   { type: "img",   src: "/Vid10.gif",          label: "Featured: The 10 at 10", alt: "The 10 at 10 promotional feature", secs: 7 },
   { type: "img",   src: "/propic.PNG",         label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
   { type: "video", src: "/Vid9.mp4",           label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo video" },
@@ -567,7 +578,13 @@ const MAX_VIDEO_SECS = 15;
     const slide = document.createElement("div");
     slide.className = "promo-slide";
     let el;
-    if (cfg.type === "video") {
+    if (cfg.type === "youtube") {
+      el = document.createElement("iframe");
+      el.title = cfg.alt;
+      el.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture";
+      el.allowFullscreen = true;
+      el.loading = "lazy";
+    } else if (cfg.type === "video") {
       el = document.createElement("video");
       el.muted = true; el.playsInline = true; el.preload = "metadata";
       el.setAttribute("muted", ""); el.setAttribute("playsinline", "");
