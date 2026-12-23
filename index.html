@@ -498,14 +498,15 @@ footer a { color: #fff; text-decoration: underline; padding: 6px 0; }
   <p>&copy; <span id="currentYear"></span> Radio Meltdown</p>
 </footer>
 
+
 <script>
 const audio = document.getElementById("radioAudio");
 const toggle = document.getElementById("toggleRadio");
-const heroListen = document.getElementById("heroListen");
 const status = document.getElementById("radioStatus");
 const volume = document.getElementById("radioVolume");
 const box = document.getElementById("playerBox");
 const liveLabel = document.getElementById("liveLabel");
+
 const STREAM = "https://listen.streamaudio.co/proxy/mackinthedark/stream";
 
 audio.volume = 0.8;
@@ -518,53 +519,72 @@ function setPlaying(on) {
 
 async function startRadio() {
   status.textContent = "Connecting...";
+
   try {
+    audio.src = STREAM;
     await audio.play();
-  } catch (e) {
+  } catch (error) {
     setPlaying(false);
-    status.innerHTML = 'Could not start the stream. Tap Play to retry, or <a href="' + STREAM + '">open it directly</a>.';
+    status.innerHTML =
+      'Could not start the stream. <a href="' +
+      STREAM +
+      '" target="_blank" rel="noopener">Open radio directly</a>.';
   }
 }
 
 toggle.addEventListener("click", () => {
-  if (audio.paused) { startRadio(); }
-  else { audio.pause(); }
+  if (audio.paused) {
+    startRadio();
+  } else {
+    audio.pause();
+  }
 });
 
-heroListen.addEventListener("click", () => {
-  document.getElementById("listen").scrollIntoView({ behavior: "smooth" });
-  if (audio.paused) { startRadio(); }
+audio.addEventListener("playing", () => {
+  setPlaying(true);
+  status.textContent = "You're listening live.";
 });
 
-audio.addEventListener("playing", () => { setPlaying(true); status.textContent = "You're listening live."; });
-audio.addEventListener("pause", () => { setPlaying(false); status.textContent = "Paused. Press Play to resume."; });
-audio.addEventListener("waiting", () => { status.textContent = "Connecting to the live stream..."; });
+audio.addEventListener("pause", () => {
+  setPlaying(false);
+  status.textContent = "Paused. Press Play to resume.";
+});
+
+audio.addEventListener("waiting", () => {
+  status.textContent = "Connecting to the live stream...";
+});
+
 audio.addEventListener("error", () => {
   setPlaying(false);
-  status.innerHTML = 'The stream could not load. Try again, or <a href="' + STREAM + '">open it directly</a>.';
+  status.innerHTML =
+    'The stream could not load. <a href="' +
+    STREAM +
+    '">Open it directly</a>.';
 });
 
-volume.addEventListener("input", () => { audio.volume = Number(volume.value); });
+volume.addEventListener("input", () => {
+  audio.volume = Number(volume.value);
+});
 
-document.getElementById("currentYear").textContent = new Date().getFullYear();
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
 
-/* PROMO LOOP
-   Add, remove or reorder items here.
-   type: "img" or "video" | label: heading shown above the promo
-   secs: how long an image/GIF stays up (videos play to the end) */
+/* PROMO CONFIGURATION */
+
 const PROMOS = [
   { type: "youtube", src: "https://www.youtube.com/embed/r23yWAB7HzI?rel=0", label: "Featured video", alt: "Radio Meltdown featured YouTube video", secs: 30 },
-  { type: "img",   src: "/Vid10.gif",          label: "Featured: The 10 at 10", alt: "The 10 at 10 promotional feature", secs: 7 },
-  { type: "img",   src: "/propic.PNG",         label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
-  { type: "video", src: "/Vid9.mp4",           label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo video" },
-  { type: "img",   src: "/Cruizn-promo 2.png", label: "Cruizn Promo", alt: "Cruizn promo", secs: 5 },
-  { type: "video", src: "/3dvid1.mp4",         label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo video" },
-  { type: "img",   src: "/IMGseo.jpg",         label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
-  { type: "img",   src: "/IMG10.jpg",          label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
-  { type: "img",   src: "/IMG_0667.jpeg",      label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
-  { type: "img",   src: "/IMG_0664.jpeg",      label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 }
-  { type: "img",   src: "/subphoto.PNG",       label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 }
+  { type: "img", src: "/Vid10.gif", label: "Featured: The 10 at 10", alt: "The 10 at 10 promotional feature", secs: 7 },
+  { type: "img", src: "/propic.PNG", label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
+  { type: "video", src: "/Vid9.mp4", label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo video" },
+  { type: "img", src: "/Cruizn-promo 2.png", label: "Cruizn Promo", alt: "Cruizn promo", secs: 5 },
+  { type: "video", src: "/3dvid1.mp4", label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo video" },
+  { type: "img", src: "/IMGseo.jpg", label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
+  { type: "img", src: "/IMG10.jpg", label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
+  { type: "img", src: "/IMG_0667.jpeg", label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
+  { type: "img", src: "/IMG_0664.jpeg", label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 },
+  { type: "img", src: "/subphoto.PNG", label: "Featured on Radio Meltdown", alt: "Radio Meltdown promo", secs: 5 }
 ];
+
 const MAX_VIDEO_SECS = 15;
 
 (function () {
@@ -573,119 +593,255 @@ const MAX_VIDEO_SECS = 15;
   const dotsEl = document.getElementById("promoDots");
   const labelEl = document.getElementById("promoLabel");
   const pauseBtn = document.getElementById("promoPause");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const reduce = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
   const items = [];
-  let cur = -1, timer = null, playing = !reduce, hover = false, inView = true;
+
+  let cur = -1;
+  let timer = null;
+  let playing = !reduce;
+  let hover = false;
+  let inView = true;
 
   PROMOS.forEach((cfg, n) => {
     const slide = document.createElement("div");
     slide.className = "promo-slide";
+
     let el;
+
     if (cfg.type === "youtube") {
       el = document.createElement("iframe");
       el.title = cfg.alt;
       el.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture";
       el.allowFullscreen = true;
       el.loading = "lazy";
+
     } else if (cfg.type === "video") {
       el = document.createElement("video");
-      el.muted = true; el.playsInline = true; el.preload = "metadata";
-      el.setAttribute("muted", ""); el.setAttribute("playsinline", "");
+      el.muted = true;
+      el.playsInline = true;
+      el.preload = "metadata";
+      el.setAttribute("muted", "");
+      el.setAttribute("playsinline", "");
       el.setAttribute("aria-label", cfg.alt);
-      el.addEventListener("ended", () => { if (playing && items[cur] === it) next(); });
+
     } else {
       el = document.createElement("img");
-      el.alt = cfg.alt; el.decoding = "async";
+      el.alt = cfg.alt;
+      el.decoding = "async";
       if (n > 0) el.loading = "lazy";
     }
+
     el.src = encodeURI(cfg.src);
+
     const it = { cfg, slide, el };
+
+    if (cfg.type === "video") {
+      el.addEventListener("ended", () => {
+        if (playing && items[cur] === it) next();
+      });
+    }
+
     el.addEventListener("error", () => removeItem(it));
+
     slide.appendChild(el);
-    stage.insertBefore(slide, document.getElementById("promoPrev"));
+    stage.insertBefore(
+      slide,
+      document.getElementById("promoPrev")
+    );
+
     items.push(it);
   });
 
   function drawDots() {
     dotsEl.innerHTML = "";
+
     items.forEach((it, i) => {
       const d = document.createElement("button");
+
       d.type = "button";
       d.className = "promo-dot" + (i === cur ? " on" : "");
-      d.setAttribute("aria-label", "Show promo " + (i + 1) + " of " + items.length);
-      d.addEventListener("click", () => { show(i); schedule(); });
+
+      d.setAttribute(
+        "aria-label",
+        "Show promo " + (i + 1) + " of " + items.length
+      );
+
+      d.addEventListener("click", () => {
+        show(i);
+        schedule();
+      });
+
       dotsEl.appendChild(d);
     });
   }
-  function removeItem(it) {          /* skip any file that fails to load */
+
+  function removeItem(it) {
     const i = items.indexOf(it);
+
     if (i < 0) return;
+
     it.slide.remove();
     items.splice(i, 1);
-    if (!items.length) { section.style.display = "none"; return; }
-    if (i === cur) { cur = -1; show(i % items.length); schedule(); }
-    else { if (i < cur) cur--; drawDots(); }
+
+    if (!items.length) {
+      section.style.display = "none";
+      return;
+    }
+
+    if (i === cur) {
+      cur = -1;
+      show(i % items.length);
+      schedule();
+    } else if (i < cur) {
+      cur--;
+      drawDots();
+    }
   }
+
   function show(i) {
     if (!items.length) return;
+
     i = (i + items.length) % items.length;
+
     items.forEach((it, k) => {
       const on = k === i;
+
       it.slide.classList.toggle("on", on);
+
       if (it.cfg.type === "video") {
-        if (on) { try { it.el.currentTime = 0; const p = it.el.play(); if (p) p.catch(() => {}); } catch (e) {} }
-        else it.el.pause();
+        if (on) {
+          try {
+            it.el.currentTime = 0;
+            const p = it.el.play();
+            if (p) p.catch(() => {});
+          } catch (error) {}
+        } else {
+          it.el.pause();
+        }
       }
     });
+
     cur = i;
     labelEl.textContent = items[i].cfg.label || "";
+
     drawDots();
   }
-  function next() { show(cur + 1); schedule(); }
-  function schedule() {
-    clearTimeout(timer);
-    if (!playing || hover || !inView || !items.length || !items[cur]) return;
-    const it = items[cur];
-    const ms = it.cfg.type === "video" ? MAX_VIDEO_SECS * 1000 : (it.cfg.secs || 5) * 1000;
-    timer = setTimeout(next, ms);
-  }
-  function setPlay(v) {
-    playing = v;
-    pauseBtn.textContent = v ? "Pause" : "Play";
-    const it = items[cur];
-    if (it && it.cfg.type === "video") { if (v) { const p = it.el.play(); if (p) p.catch(() => {}); } else it.el.pause(); }
+
+  function next() {
+    show(cur + 1);
     schedule();
   }
 
-  document.getElementById("promoPrev").addEventListener("click", () => { show(cur - 1); schedule(); });
-  document.getElementById("promoNext").addEventListener("click", next);
-  pauseBtn.addEventListener("click", () => setPlay(!playing));
-  stage.addEventListener("mouseenter", () => { hover = true; clearTimeout(timer); });
-  stage.addEventListener("mouseleave", () => { hover = false; schedule(); });
+  function schedule() {
+    clearTimeout(timer);
 
-  let x0 = null;
-  stage.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
-  stage.addEventListener("touchend", e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0; x0 = null;
-    if (Math.abs(dx) > 40) { show(cur + (dx < 0 ? 1 : -1)); schedule(); }
+    if (!playing || hover || !inView || !items.length || !items[cur]) {
+      return;
+    }
+
+    const it = items[cur];
+
+    const ms = it.cfg.type === "video"
+      ? MAX_VIDEO_SECS * 1000
+      : (it.cfg.secs || 5) * 1000;
+
+    timer = setTimeout(next, ms);
+  }
+
+  function setPlay(v) {
+    playing = v;
+    pauseBtn.textContent = v ? "Pause" : "Play";
+
+    const it = items[cur];
+
+    if (it && it.cfg.type === "video") {
+      if (v) {
+        const p = it.el.play();
+        if (p) p.catch(() => {});
+      } else {
+        it.el.pause();
+      }
+    }
+
+    schedule();
+  }
+
+  document.getElementById("promoPrev").addEventListener(
+    "click",
+    () => {
+      show(cur - 1);
+      schedule();
+    }
+  );
+
+  document.getElementById("promoNext").addEventListener(
+    "click",
+    next
+  );
+
+  pauseBtn.addEventListener("click", () => setPlay(!playing));
+
+  stage.addEventListener("mouseenter", () => {
+    hover = true;
+    clearTimeout(timer);
   });
 
-  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else schedule(); });
-  if ("IntersectionObserver" in window) {   /* only loop while it's on screen */
+  stage.addEventListener("mouseleave", () => {
+    hover = false;
+    schedule();
+  });
+
+  let x0 = null;
+
+  stage.addEventListener("touchstart", e => {
+    x0 = e.touches[0].clientX;
+  }, { passive: true });
+
+  stage.addEventListener("touchend", e => {
+    if (x0 === null) return;
+
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+
+    if (Math.abs(dx) > 40) {
+      show(cur + (dx < 0 ? 1 : -1));
+      schedule();
+    }
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) clearTimeout(timer);
+    else schedule();
+  });
+
+  if ("IntersectionObserver" in window) {
     new IntersectionObserver(entries => {
       inView = entries[0].isIntersecting;
+
       const it = items[cur];
-      if (it && it.cfg.type === "video") { if (inView && playing) { const p = it.el.play(); if (p) p.catch(() => {}); } else it.el.pause(); }
+
+      if (it && it.cfg.type === "video") {
+        if (inView && playing) {
+          const p = it.el.play();
+          if (p) p.catch(() => {});
+        } else {
+          it.el.pause();
+        }
+      }
+
       schedule();
     }, { threshold: 0.25 }).observe(section);
   }
 
   pauseBtn.textContent = playing ? "Pause" : "Play";
+
   show(0);
   schedule();
+
 })();
 </script>
 
-</body>
-</html>
