@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Department Assignments | STV Business Hub</title>
+<style>
+:root {
+  --bg:#090a0e;
+  --panel:#14161d;
+  --panel2:#1b1e27;
+  --line:#303440;
+  --text:#f4f4f5;
+  --muted:#999eac;
+  --gold:#c9a24a;
+  --green:#25cf83;
+  --red:#e21d2f;
+}
+*{box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,Arial,sans-serif;
+}
+header {
+  padding:22px 18px;
+  border-bottom:1px solid var(--line);
+  background:#0d0f14;
+}
+.header-inner,main {
+  max-width:1100px;
+  margin:auto;
+}
+.header-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+h1 {
+  font-size:clamp(23px,5vw,34px);
+  margin:0;
+  letter-spacing:-1px;
+}
+.subtitle {
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  margin-top:6px;
+  text-transform:uppercase;
+}
+main {padding:24px 16px 110px}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:18px;
+  margin-bottom:17px;
+}
+h2 {
+  font-size:17px;
+  margin:0 0 12px;
+}
+p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:17px;
+}
+.stat {
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:14px;
+}
+.stat strong {
+  display:block;
+  font-size:25px;
+}
+.stat span {
+  color:var(--muted);
+  font-size:11px;
+}
+input,select {
+  width:100%;
+  background:#0b0d12;
+  border:1px solid var(--line);
+  border-radius:9px;
+  padding:12px;
+  color:var(--text);
+  font-size:14px;
+}
+.controls {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.folder-list {
+  display:grid;
+  gap:10px;
+}
+.folder {
+  background:var(--panel2);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(180px,1fr);
+  gap:12px;
+  align-items:center;
+}
+.folder-name {
+  font-weight:800;
+  overflow-wrap:anywhere;
+}
+.folder-path {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+.folder-options {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+.relay {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  color:var(--muted);
+}
+.relay input {
+  width:17px;
+  height:17px;
+  accent-color:var(--green);
+}
+button,.link-button {
+  border:1px solid var(--line);
+  background:#20232d;
+  color:var(--text);
+  border-radius:10px;
+  padding:12px 15px;
+  font-weight:800;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+}
+button:hover,.link-button:hover {
+  border-color:var(--gold);
+}
+.primary {
+  background:#292318;
+  border-color:#806a39;
+  color:#f4d58c;
+}
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:14px;
+}
+.status {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:10px;
+}
+.links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.links a {flex:1}
+.empty {
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+}
+footer {
+  color:var(--muted);
+  font-size:11px;
+  text-align:center;
+  padding:20px;
+}
+@media(max-width:650px) {
+  .folder {grid-template-columns:1fr}
+  .controls {grid-template-columns:1fr}
+  .stats {gap:7px}
+  .stat {padding:10px}
+  .stat strong {font-size:21px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <h1>DEPARTMENT ASSIGNMENTS</h1>
+      <div class="subtitle">STV Business Hub · Operations Management</div>
+    </div>
+    <span style="color:#c9a24a;font-size:12px;font-weight:900">
+      CONTROL DECK
+    </span>
+  </div>
+</header>
+
+<main>
+
+<section class="panel">
+  <h2>Company Folder Directory</h2>
+  <p>
+    Every repository folder belongs to a department.
+    Assign ownership and choose which folders participate
+    in the automated department relay.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="total">0</strong>
+      <span>Folders discovered</span>
+    </div>
+    <div class="stat">
+      <strong id="assigned">0</strong>
+      <span>Assigned</span>
+    </div>
+    <div class="stat">
+      <strong id="active">0</strong>
+      <span>Relay enabled</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="search" placeholder="Search folders...">
+    <select id="filter">
+      <option value="all">All folders</option>
+      <option value="assigned">Assigned</option>
+      <option value="unassigned">Unassigned</option>
+      <option value="active">Relay enabled</option>
+      <option value="inactive">Relay disabled</option>
+    </select>
+  </div>
+
+  <div class="actions">
+    <button class="primary" id="refresh">↻ Refresh folders</button>
+    <button id="export">Export assignments</button>
+    <button id="import">Import assignments</button>
+    <input type="file" id="importFile" accept=".json" hidden>
+  </div>
+
+  <div class="status" id="status">
+    Loading repository folders...
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Business Shortcuts</h2>
+  <div class="links">
+    <a class="link-button" href="/rubyscloset">👗 Ruby's Closet</a>
+    <a class="link-button" href="/radio">📻 Radio Station</a>
+    <a class="link-button" href="/SB">⌂ Main Control Deck</a>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Assign Department Ownership</h2>
+  <p>
+    Select the department responsible for each folder.
+    Enable the relay only when the department is ready
+    to include that folder in automated workflows.
+  </p>
+  <div class="folder-list" id="folderList">
+    <div class="empty">Discovering folders...</div>
+  </div>
+</section>
+
+<footer>
+  STV-ONAIR · BUSINESS OPERATIONS SYSTEM
+  <br>Department assignments are currently stored locally in this browser.
+</footer>
+
+</main>
+
+<!-- Persistent radio popup launcher -->
+<div style="
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ padding:12px 16px;
+ background:#11131a;
+ border-top:1px solid #303440;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ z-index:20;
+">
+  <div>
+    <strong style="font-size:13px">STV RADIO</strong>
+    <div style="font-size:10px;color:#999eac">
+      Keep your music playing while you navigate
+    </div>
+  </div>
+  <button class="primary" id="radioButton">▶ OPEN RADIO</button>
+</div>
+
+<script>
+const OWNER = "fairefaretravels";
+const REPO = "STV-ONAIR";
+const BRANCH = "main";
+const STORAGE_KEY = "stv_department_folder_assignments_v1";
+
+const departments = [
+  "Unassigned",
+  "Executive Office",
+  "Research & Strategy",
+  "Editorial",
+  "Creative",
+  "Advertising & Publicity",
+  "Production",
+  "Talent & Guest Relations",
+  "Education & Training",
+  "Real Estate",
+  "Technology & Systems",
+  "Finance & Administration"
+];
+
+let folders = [];
+let assignments = loadAssignments();
+
+function loadAssignments() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch {
+    return {};
+  }
+}
+
+function saveAssignments() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(assignments));
+  updateStats();
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+async function loadFolders() {
+  const status = document.getElementById("status");
+  status.textContent = "Connecting to GitHub...";
+
+  try {
+    const url =
+      `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+
+    const response = await fetch(url, {
+      headers: { "Accept":"application/vnd.github+json" }
+    });
+
+    if (!response.ok) {
+      throw new Error("GitHub returned " + response.status);
+    }
+
+    const data = await response.json();
+
+    if (data.truncated) {
+      throw new Error("GitHub folder inventory was truncated.");
+    }
+
+    folders = [...new Set(
+      data.tree
+        .filter(item => item.type === "tree")
+        .map(item => item.path)
+    )].sort((a,b) => a.localeCompare(b));
+
+    status.textContent =
+      `${folders.length} folders discovered from GitHub.`;
+
+    renderFolders();
+
+  } catch (error) {
+    status.textContent =
+      "Could not load folders: " + error.message;
+
+    document.getElementById("folderList").innerHTML = `
+      <div class="empty">
+        Folder discovery failed. Check your internet connection
+        and GitHub API access, then refresh.
+      </div>`;
+  }
+}
+
+function renderFolders() {
+  const list = document.getElementById("folderList");
+  const search = document.getElementById("search").value.toLowerCase();
+  const filter = document.getElementById("filter").value;
+
+  const visible = folders.filter(path => {
+    const assignment = assignments[path] || {
+      department:"Unassigned",
+      relay:false
+    };
+
+    const department = typeof assignment === "string"
+      ? assignment
+      : assignment.department || "Unassigned";
+
+    const relay = typeof assignment === "object" &&
+      assignment.relay === true;
+
+    const matchesSearch = path.toLowerCase().includes(search);
+
+    const matchesFilter =
+      filter === "all" ||
+      (filter === "assigned" && department !== "Unassigned") ||
+      (filter === "unassigned" && department === "Unassigned") ||
+      (filter === "active" && relay) ||
+      (filter === "inactive" && !relay);
+
+    return matchesSearch && matchesFilter;
+  });
+
+  if (!visible.length) {
+    list.innerHTML = `<div class="empty">No matching folders.</div>`;
+    updateStats();
+    return;
+  }
+
+  list.innerHTML = visible.map(path => {
+    const saved = assignments[path] || {};
+    const department = typeof saved === "string"
+      ? saved
+      : saved.department || "Unassigned";
+
+    const relay = typeof saved === "object" && saved.relay === true;
+
+    return `
+      <div class="folder">
+        <div>
+          <div class="folder-name">${escapeHTML(path)}/</div>
+          <div class="folder-path">Repository folder</div>
+        </div>
+
+        <div class="folder-options">
+          <select
+            aria-label="Department for ${escapeHTML(path)}"
+            onchange="setDepartment('${escapeHTML(path)}',this.value)">
+            ${departments.map(dept => `
+              <option value="${escapeHTML(dept)}"
+                ${dept === department ? "selected" : ""}>
+                ${escapeHTML(dept)}
+              </option>
+            `).join("")}
+          </select>
+
+          <label class="relay">
+            <input type="radio"
+              name="relay-${escapeHTML(path)}"
+              ${relay ? "checked" : ""}
+              onchange="setRelay('${escapeHTML(path)}',true)">
+            Include in automated relay
+          </label>
+
+          <label class="relay">
+            <input type="radio"
+              name="relay-${escapeHTML(path)}"
+              ${!relay ? "checked" : ""}
+              onchange="setRelay('${escapeHTML(path)}',false)">
+            Keep outside automation
+          </label>
+        </div>
+      </div>`;
+  }).join("");
+
+  updateStats();
+}
+
+function setDepartment(path, department) {
+  const old = assignments[path] || {};
+  assignments[path] = {
+    department,
+    relay: typeof old === "object" && old.relay === true
+  };
+  saveAssignments();
+}
+
+function setRelay(path, enabled) {
+  const old = assignments[path] || {};
+  assignments[path] = {
+    department: typeof old === "string"
+      ? old
+      : old.department || "Unassigned",
+    relay: enabled
+  };
+  saveAssignments();
+  renderFolders();
+}
+
+function updateStats() {
+  document.getElementById("total").textContent = folders.length;
+
+  document.getElementById("assigned").textContent =
+    folders.filter(path => {
+      const item = assignments[path];
+      const dept = typeof item === "string"
+        ? item
+        : item?.department;
+      return dept && dept !== "Unassigned";
+    }).length;
+
+  document.getElementById("active").textContent =
+    folders.filter(path =>
+      typeof assignments[path] === "object" &&
+      assignments[path]?.relay === true
+    ).length;
+}
+
+document.getElementById("search")
+  .addEventListener("input", renderFolders);
+
+document.getElementById("filter")
+  .addEventListener("change", renderFolders);
+
+document.getElementById("refresh")
+  .addEventListener("click", loadFolders);
+
+document.getElementById("export").addEventListener("click", () => {
+  const blob = new Blob(
+    [JSON.stringify(assignments, null, 2)],
+    {type:"application/json"}
+  );
+
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "stv-department-assignments.json";
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+
+document.getElementById("import").addEventListener("click", () => {
+  document.getElementById("importFile").click();
+});
+
+document.getElementById("importFile").addEventListener("change", async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  try {
+    const imported = JSON.parse(await file.text());
+
+    if (!imported || typeof imported !== "object" ||
+        Array.isArray(imported)) {
+      throw new Error("Invalid assignment file.");
+    }
+
+    assignments = {...assignments, ...imported};
+    saveAssignments();
+    renderFolders();
+    document.getElementById("status").textContent =
+      "Assignments imported successfully.";
+  } catch (error) {
+    alert("Import failed: " + error.message);
+  }
+
+  e.target.value = "";
+});
+
+/*
+  RADIO POPUP
+
+  Opens a separate named window from a direct user click.
+  That window can stay open while the main site navigates.
+*/
+document.getElementById("radioButton").addEventListener("click", () => {
+  const player = window.open(
+    "",
+    "STV_RADIO_PLAYER",
+    "width=360,height=190,resizable=yes"
+  );
+
+  if (!player) {
+    alert("Allow pop-ups for this site to keep the radio player open.");
+    return;
+  }
+
+  player.document.open();
+  player.document.write(`
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <title>STV Radio Player</title>
+      <style>
+        body {
+          margin:0;
+          padding:25px;
+          background:#090a0e;
+          color:#fff;
+          font-family:Arial,sans-serif;
+          text-align:center;
+        }
+        h2 {margin:5px 0 10px}
+        p {color:#aaa;font-size:12px}
+        audio {width:100%;margin-top:15px}
+      </style>
+    </head>
+    <body>
+      <h2>STV RADIO</h2>
+      <p>Streaming while you work</p>
+      <audio controls autoplay>
+        <source src="https://listen.streamaudio.co/proxy/mackinthedark/stream"
+          type="audio/mpeg">
+      </audio>
+    </body>
+    </html>
+  `);
+  player.document.close();
+});
+
+loadFolders();
+</script>
+
+</body>
+</html>
