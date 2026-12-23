@@ -35,7 +35,7 @@
       const { data } = await sb.auth.getSession();
       if (!data.session) return lock('Sign in to continue.');
       // Role check for the interface only. The database must enforce the same rule.
-      const { data: row } = await sb.from('employees').select('role').eq('role', 'ceo').maybeSingle();
+      const { data: row } = await sb.from('employees').select('role').eq('user_id', data.session.user.id).eq('role', 'ceo').maybeSingle();
       if (!row) { await sb.auth.signOut(); return lock('This account does not have access to the Command Center.'); }
       unlock(data.session.user);
     }
