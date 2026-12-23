@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operations Dashboard | Command Center</title>
+<style>
+:root{--ink:#0c0c0e;--char:#17171b;--line:#2a2a30;--gold:#c9a24a;--gold2:#ffe9a8;--white:#f5f3ee;--mute:#a8a49a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--white);font-family:Georgia,"Times New Roman",serif}
+header{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--line)}
+header h1{font-size:20px;margin:0;font-weight:normal;color:var(--gold2);letter-spacing:.06em}
+header a{color:var(--gold);text-decoration:none;font-size:15px}
+.badge{font-size:12px;color:var(--mute);border:1px solid var(--line);padding:4px 8px;border-radius:4px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;padding:16px 24px}
+.filters input,.filters select{background:var(--char);color:var(--white);border:1px solid var(--line);border-radius:6px;padding:8px;font:inherit;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding:0 24px 24px}
+.card{background:var(--char);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin:0 0 10px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:normal}
+.stat{font-size:28px;color:var(--gold2)}
+.muted{color:var(--mute);font-size:13px;line-height:1.5}
+ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <h1>OPERATIONS DASHBOARD</h1>
+  <a href="./index.html">Back to conference room</a>
+  <span class="badge">Placeholder data · Not connected to a database</span>
+</header>
+<div class="filters" aria-label="Filters">
+  <input type="search" placeholder="Search the company (not connected yet)" disabled>
+  <select disabled><option>All employees</option></select>
+  <select disabled><option>All departments</option></select>
+  <select disabled><option>All priorities</option></select>
+  <select disabled><option>All statuses</option></select>
+  <select disabled><option>Any deadline</option></select>
+</div>
+<div class="grid">
+  <section class="card"><h2>Active assignments</h2><div class="stat">0</div><p class="muted">Placeholder. Assignments are a Phase 2 feature.</p></section>
+  <section class="card"><h2>Completed</h2><div class="stat">0</div><p class="muted">Placeholder.</p></section>
+  <section class="card"><h2>Overdue</h2><div class="stat">0</div><p class="muted">Placeholder. Deadline warnings come in Phase 2.</p></section>
+  <section class="card"><h2>Awaiting approval</h2><div class="stat">0</div><p class="muted">Placeholder.</p></section>
+  <section class="card"><h2>Upcoming meetings</h2><p class="muted">No meetings scheduled. Meetings are a Phase 4 feature.</p></section>
+  <section class="card"><h2>Department performance</h2><p class="muted">No reports submitted yet.</p></section>
+  <section class="card"><h2>Revenue targets</h2><p class="muted">Not connected. Needs verified financial records from the CFO.</p></section>
+  <section class="card"><h2>Financial summary</h2><p class="muted">Not connected. AI estimates will be labeled separately from verified records.</p></section>
+  <section class="card"><h2>Learning progress</h2><p class="muted">Learning Academy starts in Phase 5.</p></section>
+</div>
+</body>
+</html>
