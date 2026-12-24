@@ -14,661 +14,197 @@
 <meta property="og:description" content="Independent perspectives on technology, music, culture and the creative industries.">
 <meta property="og:url" content="https://radiomeltdown.com/NewsStory/">
 <meta property="og:image" content="https://radiomeltdown.com/NewsStory/thestatic.PNG">
-<meta property="og:image:alt" content="THE STATIC publication branding.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="THE STATIC | STV Radiomeltdown">
-<meta name="twitter:description" content="Independent editorial coverage of technology, music, culture and emerging creative industries.">
-<meta name="twitter:image" content="https://radiomeltdown.com/NewsStory/thestatic.PNG">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "THE STATIC",
-  "url": "https://radiomeltdown.com/NewsStory/",
-  "description": "THE STATIC is an independent digital publication from STV Radiomeltdown covering technology, artificial intelligence, music, entertainment, culture, gaming and emerging creative industries.",
-  "isPartOf": {
-    "@type": "WebSite",
-    "name": "STV Radiomeltdown",
-    "url": "https://radiomeltdown.com/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "STV Radiomeltdown",
-    "url": "https://radiomeltdown.com/"
-  },
-  "editor": {
-    "@type": "Person",
-    "name": "Saneca Mack"
-  },
-  "image": {
-    "@type": "ImageObject",
-    "url": "https://radiomeltdown.com/NewsStory/thestatic.PNG",
-    "caption": "THE STATIC publication branding."
-  }
-}
-</script>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
-
-  :root {
-    --red: #E8001C; --black: #0A0A0A; --card-bg: #141414; --border: #2A2A2A;
-    --white: #F0EDE8; --muted: #888; --gold: #C8A84B; --green: #2e8b57;
-  }
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--black); color: var(--white); font-family: 'Barlow', sans-serif; font-weight: 400; line-height: 1.6; overflow-x: hidden; }
-
-  /* NAV */
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; height: 60px; background: rgba(10,10,10,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
-  .nav-logo { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.1rem; letter-spacing: 0.15em; color: var(--white); text-decoration: none; }
-  .nav-logo span { color: var(--red); }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--white); }
-
-  /* HERO */
-  .hero { position: relative; height: 100vh; min-height: 600px; display: flex; align-items: flex-end; overflow: hidden; padding: 0; }
-  .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
-  .hero-noise { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"); background-size: 200px; pointer-events: none; mix-blend-mode: overlay; }
-  .hero-scan { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px); pointer-events: none; }
-  .hero-gradient { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,1) 0%, rgba(10,10,10,0.6) 40%, rgba(10,10,10,0.1) 80%); }
-  .hero-content { position: relative; padding: 0 2.5rem 4rem; max-width: 900px; }
-  .hero-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--red); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
-  .hero-eyebrow::before { content: ''; display: block; width: 24px; height: 2px; background: var(--red); }
-  .hero-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(4rem, 10vw, 8rem); line-height: 0.92; text-transform: uppercase; letter-spacing: -0.01em; margin-bottom: 1.25rem; }
-  .hero-title em { font-style: normal; color: var(--red); }
-  .hero-sub { font-size: 1rem; color: rgba(240,237,232,0.65); max-width: 480px; margin-bottom: 2rem; }
-  .hero-cta { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--red); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; padding: 0.8rem 1.75rem; transition: background 0.2s, transform 0.15s; }
-  .hero-cta:hover { background: #b5001b; transform: translateY(-1px); }
-
-  /* SECTIONS */
-  section { padding: 5rem 2.5rem; }
-  .section-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--red); margin-bottom: 0.5rem; }
-  .section-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: clamp(2rem, 5vw, 3.5rem); text-transform: uppercase; line-height: 1; margin-bottom: 0.5rem; }
-  .section-rule { width: 48px; height: 3px; background: var(--red); margin-bottom: 3rem; }
-
-  #the-static { max-width: 1400px; margin: 0 auto; }
-  .static-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 3rem; }
-  .static-desc { font-size: 0.9rem; color: var(--muted); max-width: 360px; }
-  .month-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
-  .tab-btn { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 0.5rem 1.1rem; cursor: pointer; transition: all 0.2s; }
-  .tab-btn:hover { border-color: var(--white); color: var(--white); }
-  .tab-btn.active { background: var(--red); border-color: var(--red); color: var(--white); }
-
-  /* CARDS */
-  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5px; }
-  .issue-card {
-    position: relative; aspect-ratio: 3/4; overflow: hidden; cursor: pointer; display: none;
-    background: linear-gradient(135deg, #171717 0%, #080808 55%, #000 100%); /* shows if a photo fails to load */
-  }
-  .issue-card.visible { display: block; }
-  .issue-card.featured { grid-column: span 2; aspect-ratio: 16/9; }
-  .issue-card.featured .card-title { font-size: 2rem; }
-
-  /* Photo cards: image sits behind everything, fills the card */
-  .card-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
-  .issue-card:hover .card-bg { transform: scale(1.04); }
-  .card-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.7) 38%, rgba(0,0,0,0.15) 75%, rgba(0,0,0,0.05) 100%); pointer-events: none; }
-
-  .card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.3) 50%, transparent 80%); display: flex; flex-direction: column; justify-content: flex-end; padding: 1.75rem; pointer-events: none; }
-  .card-overlay a { pointer-events: auto; }
-  .card-tag { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--red); margin-bottom: 0.35rem; }
-  .card-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.4rem; line-height: 1.1; text-transform: uppercase; margin-bottom: 0.5rem; }
-  .card-highlight { font-size: 0.82rem; color: rgba(240,237,232,0.7); line-height: 1.45; margin-bottom: 1rem; }
-  .card-meta { font-family: 'Barlow Condensed', sans-serif; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-  .card-read { position: absolute; top: 1.25rem; right: 1.25rem; z-index: 3; background: var(--red); color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; padding: 0.35rem 0.75rem; opacity: 0; transform: translateY(-4px); transition: all 0.25s; text-decoration: none; pointer-events: none; }
-  .issue-card:hover .card-read { opacity: 1; transform: translateY(0); pointer-events: auto; }
-  @media (hover: none) { .card-read { opacity: 1; transform: none; pointer-events: auto; } }
-
-  /* Video cards: embed on top, text underneath (nothing covers the player) */
-  .issue-card.media { aspect-ratio: auto; display: none; flex-direction: column; background: var(--card-bg); }
-  .issue-card.media.visible { display: flex; }
-  .issue-card.media .card-overlay { position: relative; inset: auto; background: none; justify-content: flex-start; padding: 1.5rem 1.75rem 1.75rem; pointer-events: auto; }
-  .issue-card.media .card-read { top: auto; bottom: 1.25rem; right: 1.25rem; opacity: 1; transform: none; pointer-events: auto; }
-  .yt-block { background: var(--card-bg); border-top: 2px solid var(--red); }
-  .yt-block.gold { border-top-color: var(--gold); }
-  .yt-header { padding: 1rem 1.5rem 0.75rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.75rem; }
-  .yt-dot { width: 8px; height: 8px; background: var(--red); flex-shrink: 0; }
-  .yt-dot.gold { background: var(--gold); }
-  .yt-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
-  .yt-embed { position: relative; width: 100%; padding-bottom: 56.25%; background: #000; }
-  .yt-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: block; }
-  .gold-btn { display: inline-flex; align-self: flex-start; background: var(--gold); color: var(--black); font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; padding: 0.4rem 0.9rem; margin-top: 0.75rem; }
-
-  /* NEWSLETTER BLOCKS */
-  .static-newsletter-wrap { margin: 3rem 0; border: 1px solid var(--border); overflow: hidden; width: 100%; }
-  .mag-nameplate { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(2rem, 6vw, 3.5rem); color: #f9f6f0; letter-spacing: 0.02em; line-height: 1; margin-bottom: 0.2rem; }
-  .mag-cover-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(1.1rem, 2.5vw, 1.5rem); line-height: 1.25; color: #111; margin-bottom: 0.6rem; }
-  .mag-pull { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(0.95rem, 2vw, 1.15rem); line-height: 1.5; color: #f9f6f0; }
-  .mag-also-title { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.88rem; color: #111; line-height: 1.3; }
-  .mag-wrap { background: #f9f6f0; overflow: hidden; font-family: 'DM Sans', sans-serif; color: #111; }
-  .mag-mast { background: #000; padding: 1.25rem 1.75rem 1rem; }
-  .mag-kicker { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #666; padding-bottom: 0.6rem; margin-bottom: 0.6rem; }
-  .mag-tagline { font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase; margin: 0.4rem 0 0.8rem; }
-  .mag-nav { display: flex; gap: 1.25rem; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; padding-top: 0.6rem; flex-wrap: wrap; font-weight: 500; }
-  .mag-body { padding: 1.75rem 1.75rem 0; }
-  .mag-badge-row { display: flex; align-items: center; gap: 8px; margin-bottom: 0.9rem; flex-wrap: wrap; }
-  .mag-badge { color: #fff; font-size: 9px; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase; padding: 3px 10px; }
-  .mag-cat { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: #555; }
-  .mag-rule { border-top: 2px solid #111; padding-top: 1rem; margin-bottom: 0.75rem; }
-  .mag-byline { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: #555; margin: 0.6rem 0 1.25rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .mag-byline i { display: inline-block; width: 20px; height: 1px; }
-  .mag-art { width: 100%; padding: 2.5rem 1rem; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; text-align: center; }
-  .mag-art .line { width: 50px; height: 1px; margin: 0 auto 0.75rem; }
-  .mag-art .line.b { margin: 0.75rem auto 0; }
-  .mag-art .t { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.1rem, 2.5vw, 1.6rem); color: #f9f6f0; letter-spacing: 0.04em; }
-  .mag-art .s { font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: #555; margin-top: 0.4rem; }
-  .mag-p { font-size: 14px; line-height: 1.8; color: #222; margin-bottom: 1rem; font-weight: 300; }
-  .mag-quote { padding: 0.75rem 1.25rem; margin: 1.25rem 0; background: #0a0a0a; }
-  .mag-quote .who { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.5rem; }
-  .mag-cta { background: #0a0a0a; padding: 1.25rem; border-radius: 2px; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
-  .mag-cta a { display: inline-flex; align-items: center; gap: 0.5rem; background: #2e8b57; color: #fff; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; padding: 0.65rem 1rem; }
-  .mag-divider { border-top: 0.5px solid #ccc; margin-bottom: 1.5rem; }
-  .mag-also-h { font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase; font-weight: 500; margin-bottom: 1rem; }
-  .mag-also-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-  .mag-also-grid > div { border-top: 2px solid #111; padding-top: 0.75rem; }
-  .mag-also-grid .k { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: #555; margin-bottom: 0.3rem; }
-  .mag-also-grid .d { font-size: 11px; line-height: 1.6; color: #555; margin-top: 0.3rem; font-weight: 300; }
-  .mag-foot { padding: 1rem 1.75rem; background: #0a0a0a; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-  .mag-foot .n { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: #f9f6f0; }
-  .mag-foot .m { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: #444; }
-
-  /* STATIC VIDEO */
-  #static-video { background: #0C0C0C; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 4rem 2.5rem; }
-  .static-video-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.6fr; gap: 3.5rem; align-items: center; }
-  .static-video-embed { position: relative; width: 100%; padding-bottom: 56.25%; background: #000; border: 1px solid var(--border); }
-  .static-video-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: block; }
-
-  /* FAIRE FARE */
-  .faire-fare-card { background: var(--card-bg); border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; max-width: 1400px; margin: 0 auto; }
-  .ff-image { aspect-ratio: 4/3; object-fit: cover; width: 100%; height: 100%; display: block; background: #111; }
-  .ff-content { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
-  .ff-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; }
-  .ff-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 2.5rem; line-height: 1; text-transform: uppercase; margin-bottom: 0.5rem; }
-  .ff-tagline { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.55; }
-  .ff-btn { display: inline-block; background: transparent; border: 1px solid var(--gold); color: var(--gold); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; padding: 0.75rem 1.5rem; transition: all 0.2s; align-self: flex-start; }
-  .ff-btn:hover { background: var(--gold); color: var(--black); }
-
-  /* B2B */
-  #dedicated-player { background: #0E0E0E; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .b2b-inner { max-width: 1400px; margin: 0 auto; }
-  .b2b-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
-  .b2b-pitch { font-size: 1rem; color: rgba(240,237,232,0.7); margin-bottom: 2rem; line-height: 1.7; }
-  .b2b-features { list-style: none; margin-bottom: 2.5rem; }
-  .b2b-features li { padding: 0.85rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 1rem; font-size: 0.9rem; color: rgba(240,237,232,0.75); }
-  .b2b-features li::before { content: ''; display: block; width: 6px; height: 6px; background: var(--red); flex-shrink: 0; }
-  .b2b-right { display: flex; flex-direction: column; gap: 1.5rem; }
-  .audience-card { background: var(--card-bg); border: 1px solid var(--border); padding: 2rem; position: relative; overflow: hidden; }
-  .audience-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--red); }
-  .audience-card.gold::before { background: var(--gold); }
-  .audience-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
-  .audience-title { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.2rem; text-transform: uppercase; margin-bottom: 0.4rem; }
-  .audience-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
-
-  /* FOOTER */
-  footer { padding: 3rem 2.5rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
-  .footer-logo { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.1rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--white); }
-  .footer-logo span { color: var(--red); }
-  .footer-links { display: flex; gap: 2rem; list-style: none; flex-wrap: wrap; }
-  .footer-links a { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-  .footer-links a:hover { color: var(--white); }
-  .footer-copy { font-size: 0.75rem; color: #444; width: 100%; }
-
-  /* BLACK, WHITE & GOLD card styling */
-  .issue-card { color: #fff; }
-  .issue-card .card-tag { color: var(--gold) !important; }
-  .issue-card .card-title, .issue-card .card-highlight, .issue-card .card-meta { color: #fff !important; }
-  .issue-card .card-read, .issue-card .card-read:visited, .issue-card .card-read:hover { color: var(--gold) !important; text-decoration: none; }
-
-  @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .hero-content { padding: 0 1.5rem 3rem; }
-    section { padding: 3.5rem 1.5rem; }
-    .faire-fare-card { grid-template-columns: 1fr; }
-    .b2b-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-    .issue-card.featured { grid-column: span 1; aspect-ratio: 3/4; }
-    .issue-card.media.featured { aspect-ratio: auto; }
-    .cards-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-    .static-video-inner { grid-template-columns: 1fr; gap: 2rem; }
-    #static-video { padding: 3rem 1.5rem; }
-    .static-newsletter-wrap { margin: 2rem 0; }
-  }
-</style>
+<link rel="stylesheet" href="/NewsStory/assets/static.css">
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <a href="/NewsStory/" class="nav-logo">STV <span>RADIO</span>MELTDOWN</a>
-  <ul class="nav-links">
-    <li><a href="/NewsStory/">Home</a></li>
-    <li><a href="/NewsStory/TheStatic/">The Static Publication</a></li>
-    <li><a href="#the-static">The Static</a></li>
-    <li><a href="#static-video">Watch</a></li>
-    <li><a href="#dedicated-player">For Organizations</a></li>
-    <li><a href="https://radiomeltdown.com" target="_blank" rel="noopener">Listen Live</a></li>
-  </ul>
-</nav>
+<header class="topbar">
+  <a href="/NewsStory/" class="brand">STV <span>Radio</span>Meltdown</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="site-menu">
+    <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="label">Menu</span>
+  </button>
+</header>
 
-<!-- HERO (FIX: the section used to close right after the video, leaving the overlays and text outside it) -->
-<section class="hero">
-  <video class="hero-video" autoplay muted loop playsinline>
-    <source src="mov-1.mp4" type="video/mp4">
-  </video>
-  <div class="hero-noise"></div>
-  <div class="hero-scan"></div>
-  <div class="hero-gradient"></div>
-  <div class="hero-content">
-    <p class="hero-eyebrow">STV Radiomeltdown · Lithonia, GA · G4E Movement Studio</p>
-    <h1 class="hero-title">The<br><em>Static</em></h1>
-    <p class="hero-sub">Where music meets the moment. Culture-driven. Community-built. Indie artists, underground talent, exclusive interviews — always live, always real.</p>
-    <a href="#the-static" class="hero-cta">↓ Browse All Issues</a>
+<ul class="menu" id="site-menu">
+  <li><a href="/NewsStory/">Home</a></li>
+  <li><a href="/NewsStory/#stories">The Static <small>Stories</small></a></li>
+  <li><a href="/NewsStory/#watch">Watch <small>Videos</small></a></li>
+  <li><a href="/NewsStory/TheStatic/">The Static Publication</a></li>
+  <li><a href="/NewsStory/#partners">For Organizations</a></li>
+  <li><a href="https://radiomeltdown.com" target="_blank" rel="noopener">Listen Live <small>radiomeltdown.com</small></a></li>
+</ul>
+
+<!-- HERO -->
+<section class="story-hero" style="position:relative;height:92vh;min-height:560px;margin-top:64px;overflow:hidden;display:flex;align-items:flex-end;">
+  <video src="/NewsStory/mov-1.mp4" autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.5;" aria-hidden="true"></video>
+  <div class="static-fx" style="position:absolute;inset:0;"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(to top,#0A0A0A 8%,rgba(10,10,10,0.5) 55%,rgba(10,10,10,0.2));"></div>
+  <div style="position:relative;z-index:4;padding:0 1.5rem 3.5rem;max-width:1100px;">
+    <p class="kicker">STV Radiomeltdown · Lithonia, GA · G4E Movement Studio</p>
+    <h1 class="flicker" style="font-size:clamp(4rem,11vw,8.5rem);line-height:0.9;margin-bottom:1rem;">The <span style="color:var(--red);">Static</span></h1>
+    <p style="max-width:560px;color:var(--text-2);font-size:1.1rem;margin-bottom:1.8rem;">Where music meets the moment. Culture-driven, community-built. Indie artists, underground talent and exclusive interviews, always live.</p>
+    <a href="#stories" class="btn">Browse the stories ↓</a>
   </div>
 </section>
 
-<!-- THE STATIC ISSUES -->
-<section id="the-static">
-  <div class="static-header">
+<!-- STORIES: one section per article. Each has a hero photo and a teaser box. -->
+<main id="stories">
+
+  <!-- 1. Professor Griff -->
+  <section class="story">
+    <div class="story-photo" style="position:relative;height:82vh;min-height:520px;overflow:hidden;">
+      <img src="/NewsStory/Griff.JPG" alt="Professor Griff" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;">
+      <div class="static-fx" style="position:absolute;inset:0;"></div>
+      <div class="story-box" style="position:absolute;z-index:4;left:1.5rem;bottom:2.5rem;right:1.5rem;max-width:580px;background:rgba(10,10,10,0.92);border-left:4px solid var(--red);padding:1.8rem;">
+        <p class="kicker red">Exclusive Interview · Jun 2026</p>
+        <h2 style="font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:0.8rem;">Professor Griff</h2>
+        <p style="color:var(--text-2);margin-bottom:1.4rem;">Public Enemy's Minister of Information returns to The Static for a conversation about music, culture, education and the ideas behind four decades of work.</p>
+        <a href="/NewsStory/professor-griff/" class="btn">Read the teaser →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Same Song, Different Verse -->
+  <section class="story">
+    <div class="story-photo" style="position:relative;height:82vh;min-height:520px;overflow:hidden;">
+      <img src="/NewsStory/thestatic.PNG" alt="The Static Issue 01 cover" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      <div class="static-fx" style="position:absolute;inset:0;"></div>
+      <div class="story-box" style="position:absolute;z-index:4;right:1.5rem;bottom:2.5rem;left:1.5rem;max-width:580px;margin-left:auto;background:rgba(10,10,10,0.92);border-left:4px solid var(--gold);padding:1.8rem;">
+        <p class="kicker gold">Issue 01 · Cover Story · Music &amp; Technology</p>
+        <h2 style="font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:0.8rem;">Same Song, Different Verse</h2>
+        <p style="color:var(--text-2);margin-bottom:1.4rem;">AI music has musicians asking whether technology is changing the definition of creativity. History says this argument is older than the algorithm.</p>
+        <a href="/NewsStory/same-song-different-verse/" class="btn ghost">Read the cover story →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Tony T Money Green -->
+  <section class="story">
+    <div class="story-photo" style="position:relative;height:82vh;min-height:520px;overflow:hidden;">
+      <img src="/NewsStory/stvlogo1.jpg" alt="Tony T Money Green, Issue 02 cover" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      <div class="static-fx" style="position:absolute;inset:0;"></div>
+      <div class="story-box" style="position:absolute;z-index:4;left:1.5rem;bottom:2.5rem;right:1.5rem;max-width:580px;background:rgba(10,10,10,0.92);border-left:4px solid var(--green);padding:1.8rem;">
+        <p class="kicker">Issue 02 · Cover Story · Detroit Bass</p>
+        <h2 style="font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:0.8rem;">The Bass Line That Built G-Funk</h2>
+        <p style="color:var(--text-2);margin-bottom:1.4rem;">Tony T Money Green, the Detroit bass player who helped shape the sound that changed West Coast hip-hop, and the story of how it happened.</p>
+        <a href="/NewsStory/tony-green-cover/" class="btn green">Read the cover story →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Brass Earthling -->
+  <section class="story">
+    <div class="story-photo" style="position:relative;height:82vh;min-height:520px;overflow:hidden;">
+      <img src="/NewsStory/SanMack.jpg" alt="Seneca Mack" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;">
+      <div class="static-fx" style="position:absolute;inset:0;"></div>
+      <div class="story-box" style="position:absolute;z-index:4;right:1.5rem;bottom:2.5rem;left:1.5rem;max-width:580px;margin-left:auto;background:rgba(10,10,10,0.92);border-left:4px solid var(--green);padding:1.8rem;">
+        <p class="kicker">Artist Feature · AI Music · 2026</p>
+        <h2 style="font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:0.8rem;">Brass Earthling</h2>
+        <p style="color:var(--text-2);margin-bottom:1.4rem;">AI-assisted music, human direction, and a new way to build an artist project. Inside the sound, the process, and what an AI music artist actually means.</p>
+        <a href="/NewsStory/brass-earthling/" class="btn green">Explore Brass Earthling →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Emil Gordon Sr. -->
+  <section class="story">
+    <div class="story-photo" style="position:relative;height:82vh;min-height:520px;overflow:hidden;">
+      <img src="/NewsStory/Cruizinpromo.png" alt="Emil Gordon Sr." loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;">
+      <div class="static-fx" style="position:absolute;inset:0;"></div>
+      <div class="story-box" style="position:absolute;z-index:4;left:1.5rem;bottom:2.5rem;right:1.5rem;max-width:580px;background:rgba(10,10,10,0.92);border-left:4px solid var(--red);padding:1.8rem;">
+        <p class="kicker red">The Static · Feature</p>
+        <h2 style="font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:0.8rem;">Emil Gordon Sr.</h2>
+        <p style="color:var(--text-2);margin-bottom:1.4rem;">A closer look at the man, the story and the work behind one of the names connected to the STV creative archive.</p>
+        <a href="/NewsStory/emil-gordon-sr/" class="btn">Read the feature →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. The Switchblades -->
+  <section class="story">
+    <div class="story-photo" style="position:relative;height:82vh;min-height:520px;overflow:hidden;">
+      <img src="/NewsStory/Swb4.jpeg" alt="The Switchblades" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+      <div class="static-fx" style="position:absolute;inset:0;"></div>
+      <div class="story-box" style="position:absolute;z-index:4;right:1.5rem;bottom:2.5rem;left:1.5rem;max-width:580px;margin-left:auto;background:rgba(10,10,10,0.92);border-left:4px solid var(--gold);padding:1.8rem;">
+        <p class="kicker gold">Archive Feature · Detroit</p>
+        <h2 style="font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:0.8rem;">The Switchblades</h2>
+        <p style="color:var(--text-2);margin-bottom:1.4rem;">Detroit, mid-2000s. Noise, glamour, electronic edges, and a band that became part of the story before the story had a name.</p>
+        <a href="/NewsStory/the-switchblades/" class="btn ghost">Read the story →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- WATCH -->
+<section id="watch" style="padding:5rem 1.5rem;max-width:1200px;margin:0 auto;">
+  <p class="kicker">On Air &amp; On Demand</p>
+  <h2 style="font-size:clamp(2.4rem,5vw,3.6rem);margin-bottom:0.6rem;">Watch the Static</h2>
+  <p style="color:var(--text-2);max-width:620px;margin-bottom:2.5rem;">Interviews, playlists and sessions from the G4E Movement Studio in Lithonia, GA.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;">
     <div>
-      <p class="section-label">The Static</p>
-      <h2 class="section-title">All Issues &amp; Interviews</h2>
-      <div class="section-rule"></div>
-      <p class="static-desc">Every issue. Every story. Every exclusive — the real underground record.</p>
-    </div>
-  </div>
-
-  <div class="month-tabs" id="monthTabs">
-    <button class="tab-btn active" data-month="all">All</button>
-    <button class="tab-btn" data-month="may-2026">May 2026</button>
-    <button class="tab-btn" data-month="jun-2026">Jun 2026</button>
-    <button class="tab-btn" data-month="ai-music">AI Music</button>
-    <button class="tab-btn" data-month="artists">Artists</button>
-  </div>
-
-  <div class="cards-grid" id="cardsGrid">
-
-    <!-- Tony Green — FEATURED VIDEO -->
-    <article class="issue-card media featured visible" data-month="may-2026">
-      <div class="yt-embed">
-        <iframe src="https://www.youtube.com/embed/En3IgstEmcU" title="Tony Green at Vinyl Fest 2026" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      <div style="position:relative;padding-bottom:56.25%;background:#000;border:1px solid var(--line);">
+        <iframe src="https://www.youtube.com/embed/En3IgstEmcU" title="Tony Green at Vinyl Fest 2026" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
       </div>
-      <div class="card-overlay">
-        <span class="card-tag">Issue 02 · Cover Story · May 2026</span>
-        <h3 class="card-title">Tony Green at Vinyl Fest 2026</h3>
-        <p class="card-highlight">The Detroit bass legend who helped build G-Funk steps back into the light. Tony T Money Green — Death Row. The Dramatics. The man Dr. Dre couldn't do without.</p>
-        <p class="card-meta">Detroit, MI · May 3, 2026 · Exclusive Interview</p>
-      </div>
-      <a href="https://radiomeltdown.com" target="_blank" rel="noopener" class="card-read">Read Issue →</a>
-    </article>
-
-    <!-- Rick James playlist -->
-    <article class="issue-card media visible" data-month="may-2026">
-      <div class="yt-block">
-        <div class="yt-header"><div class="yt-dot"></div><span class="yt-label">Rick James · Deep Cuts Playlist</span></div>
-        <div class="yt-embed">
-          <iframe src="https://www.youtube.com/embed/videoseries?list=PLQ9p6GARi5fD6uTCIuUC17ZQA7KN_wkm4&rel=0&modestbranding=1" title="Rick James Deep Cuts Playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      </div>
-      <div class="card-overlay">
-        <span class="card-tag">Deep Cuts · May 2026</span>
-        <h3 class="card-title">Lost in the Sauce: Rick James</h3>
-        <p class="card-highlight">Three tracks that got buried. Glow. Dance Wit' Me. Hard to Get. The side of Rick James the mainstream never touched.</p>
-        <p class="card-meta">The Static Vol.1 Issue 02</p>
-      </div>
-    </article>
-
-    <!-- DJ Mackinthedark -->
-    <article class="issue-card media visible" data-month="may-2026 artists">
-      <div class="yt-block">
-        <div class="yt-header"><div class="yt-dot"></div><span class="yt-label">DJ Mackinthedark · Full Playlist</span></div>
-        <div class="yt-embed">
-          <iframe src="https://www.youtube.com/embed/videoseries?list=PLQ9p6GARi5fDbBC-zfAVIv3-C64qefM_H&rel=0&modestbranding=1" title="DJ Mackinthedark Playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      </div>
-      <div class="card-overlay">
-        <span class="card-tag">Artist Spotlight · LOVE&amp;CO</span>
-        <h3 class="card-title">DJ Mackinthedark</h3>
-        <p class="card-highlight">ADHD on Wax. The Switchblades. Detroit. She's building a sound that doesn't ask permission from any genre.</p>
-        <p class="card-meta">Detroit, MI · Exclusive Feature</p>
-      </div>
-      <a href="https://youtube.com/playlist?list=PLQ9p6GARi5fDOm7LUB_cHacebHMEog_a4&si=2pluj-DriIH-Ck2x" target="_blank" rel="noopener" class="card-read">Watch →</a>
-    </article>
-
-    <!-- Professor Griff — FEATURED VIDEO -->
-    <article class="issue-card media featured visible" data-month="jun-2026 artists">
-      <div class="yt-block gold">
-        <div class="yt-header"><div class="yt-dot gold"></div><span class="yt-label" style="color:var(--gold);">Professor Griff · Exclusive Interview</span></div>
-        <div class="yt-embed">
-          <iframe src="https://www.youtube.com/embed/PZvK-o7g5mY?rel=0&modestbranding=1" title="Professor Griff Exclusive Interview" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      </div>
-      <div class="card-overlay">
-        <span class="card-tag">Jun 2026 · Exclusive Interview</span>
-        <h3 class="card-title">Professor Griff</h3>
-        <p class="card-highlight">Public Enemy's Minister of Information. Rock &amp; Roll Hall of Famer. Author. Educator. The man who's been speaking truth to power for four decades — and isn't stopping.</p>
-        <p class="card-meta">Lithonia, GA · The Static · STV Radiomeltdown</p>
-        <a href="/TheStatic-Griff/" class="gold-btn">▶ What's Next</a>
-      </div>
-      <a href="/TheStatic-Griff/" class="card-read">Read Teaser →</a>
-    </article>
-
-    <!-- Brass Earthling -->
-    <article class="issue-card media visible" data-month="jun-2026 ai-music artists">
-      <div class="yt-block gold">
-        <div class="yt-header"><div class="yt-dot gold"></div><span class="yt-label">Brass Earthling · Playlist</span></div>
-        <div class="yt-embed">
-          <!-- NOTE: this playlist ID looks truncated (real IDs are usually 34 characters starting with PL). Check it on YouTube. -->
-          <iframe src="https://www.youtube.com/embed/videoseries?list=PLTL3YTNQ5WUA&rel=0&modestbranding=1" title="Brass Earthling Playlist" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-        </div>
-      </div>
-      <div class="card-overlay">
-        <span class="card-tag">Artist Feature · AI Music</span>
-        <h3 class="card-title">Brass Earthling</h3>
-        <p class="card-highlight">AI-assisted music, human direction, and a new way to build an artist project. Inside the sound, the process, and the question of what an AI music artist actually means.</p>
-        <p class="card-meta">The Static · Music &amp; Technology · 2026</p>
-      </div>
-      <a href="/artists/senecamack/" class="card-read">Explore Brass Earthling →</a>
-    </article>
-
-    <!-- Professor Griff — written feature (no photo yet; shows the gradient background) -->
-    <article class="issue-card visible" data-month="jun-2026 artists">
-      <div class="card-overlay">
-        <span class="card-tag">Exclusive Interview · Jun 2026</span>
-        <h3 class="card-title">Professor Griff</h3>
-        <p class="card-highlight">Public Enemy's Minister of Information returns to The Static for a conversation about music, culture, education and the ideas that have shaped his work across decades.</p>
-        <p class="card-meta">The Static · STV Radiomeltdown</p>
-      </div>
-      <a href="/TheStatic-Griff/" class="card-read">Read Feature →</a>
-    </article>
-
-    <!-- Emil Gordon Sr. — PHOTO -->
-    <article class="issue-card visible" data-month="jun-2026 artists">
-      <img class="card-bg" src="Cruizinpromo.PNG" alt="Emil Gordon Sr." loading="lazy" onerror="this.style.display='none';console.warn('Image not found:',this.src)">
-      <div class="card-shade"></div>
-      <div class="card-overlay">
-        <span class="card-tag">The Static · Feature</span>
-        <h3 class="card-title">Emil Gordon Sr.</h3>
-        <p class="card-highlight">A closer look at the man, the story and the work behind one of the names connected to the STV creative archive.</p>
-        <p class="card-meta">The Static · STV Radiomeltdown</p>
-      </div>
-      <a href="/TheStatic-emilgordonsr/" class="card-read">Read Feature →</a>
-    </article>
-
-    <!-- The Switchblades — PHOTO, FEATURED -->
-    <article class="issue-card featured visible" data-month="jun-2026 artists">
-      <img class="card-bg" src="Swb4.JPEG" alt="The Switchblades" loading="lazy" onerror="this.style.display='none';console.warn('Image not found:',this.src)">
-      <div class="card-shade"></div>
-      <div class="card-overlay">
-        <span class="card-tag">Archive Feature · Detroit</span>
-        <h3 class="card-title">The Switchblades</h3>
-        <p class="card-highlight">Detroit. Mid-2000s. Noise, glamour, electronic edges and a band that became part of the story before the story had a name.</p>
-        <p class="card-meta">The Static · Archive · The Switchblades</p>
-      </div>
-      <a href="/Theswitchblades-Article/" class="card-read">Read The Story →</a>
-    </article>
-
-    <!-- AI MUSIC — ISSUE 01 COVER — PHOTO, FEATURED -->
-    <article class="issue-card featured visible" data-month="ai-music">
-      <img class="card-bg" src="https://radiomeltdown.com/NewsStory/thestatic.PNG" alt="The Static — Issue 01 Cover Story" loading="lazy" onerror="this.style.display='none';console.warn('Image not found:',this.src)">
-      <div class="card-shade"></div>
-      <div class="card-overlay">
-        <span class="card-tag">Issue 01 · Cover Story · Music &amp; Technology</span>
-        <h3 class="card-title">Same Song, Different Verse</h3>
-        <p class="card-highlight">AI music has musicians asking whether technology is changing the definition of creativity — but history says this argument may be older than the algorithm.</p>
-        <p class="card-meta">The Static · Music · Technology · 8 min read</p>
-      </div>
-      <a href="#ai-music-story" class="card-read">Read Cover Story →</a>
-    </article>
-
-    <!-- G-Side -->
-    <article class="issue-card media visible" data-month="ai-music">
-      <div class="yt-embed">
-        <iframe src="https://www.youtube.com/embed/DfmDOVNPk7M" title="G-Side — Detroit" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
-      <div class="card-overlay">
-        <span class="card-tag">AI Music · Detroit</span>
-        <h3 class="card-title">From G-Side to Suno</h3>
-        <p class="card-highlight">Base had years of songs he wanted to make but no clear way to bring them to life. Then we opened Suno. One night later, an album existed.</p>
-        <p class="card-meta">Detroit, MI · G-Side · AI-Assisted Music</p>
-      </div>
-      <!-- NOTE: #base-gside-story doesn't exist on this page yet -->
-      <a href="#base-gside-story" class="card-read">Read Story →</a>
-    </article>
-
-  </div><!-- /cards-grid -->
-
-  <!-- NEWSLETTER: Vol. 1 · Issue 02 · May 2026 -->
-  <div class="static-newsletter-wrap">
-    <div class="mag-wrap">
-      <div class="mag-mast">
-        <div class="mag-kicker" style="border-bottom:0.5px solid #2e8b57;">Vol. 1 · Issue 02 · May 2026 · STV Radiomeltdown · Lithonia, GA</div>
-        <div class="mag-nameplate">The Static</div>
-        <div class="mag-tagline" style="color:#2e8b57;">Where music meets the moment</div>
-        <div class="mag-nav" style="border-top:0.5px solid #2e8b57;color:#2e8b57;">
-          <span>Features</span><span>Sounds</span><span>Culture</span><span>Deep Cuts</span>
-        </div>
-      </div>
-
-      <div class="mag-body">
-        <div class="mag-badge-row">
-          <span class="mag-badge" style="background:#2e8b57;">Cover Story</span>
-          <span class="mag-cat">Detroit · Bass · Legacy</span>
-        </div>
-        <div class="mag-rule"></div>
-        <div class="mag-cover-title">The Bass Line That Built G-Funk: Tony T Money Green and the Detroit Sound That Changed Everything</div>
-        <div class="mag-byline"><i style="background:#2e8b57;"></i>By The Static &nbsp; 10 min read</div>
-
-        <div class="mag-art" style="background:#0a0a0a;">
-          <div>
-            <div class="line" style="background:#2e8b57;"></div>
-            <div class="t">Tony T Money Green</div>
-            <div class="s" style="color:#444;">Detroit Bass Legend · Issue 02 Cover</div>
-            <div class="line b" style="background:#2e8b57;"></div>
-          </div>
-        </div>
-
-        <p class="mag-p">Before Snoop Dogg laid his first verse. Before Tupac recorded <em>All Eyez on Me</em>. Before Dr. Dre built the sound that defined a decade — there was a bass player from Detroit named Tony "T Money" Green, and without him, none of it sounds the way it does.</p>
-
-        <div class="mag-quote" style="border-left:3px solid #2e8b57;">
-          <div class="mag-pull">"He gave me drumlines and I put basslines on top. My bass was the groundwork. That was a song. Everybody added things on top of that."</div>
-          <div class="who" style="color:#2e8b57;">— Tony T Money Green on working with Dr. Dre</div>
-        </div>
-
-        <p class="mag-p" style="margin-bottom:1.5rem;"><strong>The story starts in Detroit, 1975.</strong> L.J. Reynolds of The Dramatics spotted a young Tony Green playing at a local club. After one audition, Tony had the bass chair for over 20 years — co-writing their last top 10 hit and in 1978 co-writing "One of Those Funky Things" for Parliament, one of the most sampled songs in hip-hop history. Then in 1993, he became band director at Death Row Records — powering <em>Doggystyle</em>, <em>All Eyez on Me</em>, and the Grammy-winning "Let Me Ride" remix. He was the man who walked George Clinton down the hallway and introduced him to Dr. Dre.</p>
-
-        <div class="mag-cta">
-          <div>
-            <div style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:#2e8b57;font-weight:600;margin-bottom:0.3rem;">Full Publication</div>
-            <div style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:#f9f6f0;">Browse All Issues of The Static</div>
-            <div style="font-size:11px;color:#555;margin-top:0.2rem;">Every story, every interview, every issue.</div>
-          </div>
-          <a href="/NewsStory">Browse The Static →</a>
-        </div>
-
-        <div class="mag-divider"></div>
-        <div class="mag-also-h" style="color:#2e8b57;">Also in this issue</div>
-        <div class="mag-also-grid">
-          <div><div class="k">Community</div><div class="mag-also-title">Mr. Bernard &amp; D&amp;K Suit City</div><div class="d">The man who dressed The Dramatics and saved prom in 48 hours.</div></div>
-          <div><div class="k">Events</div><div class="mag-also-title">Detroit Vinylfest 2026</div><div class="d">Where legends and crates meet. May 3, Detroit.</div></div>
-          <div><div class="k">Deep Cuts</div><div class="mag-also-title">Lost in the Sauce: Rick James</div><div class="d">Three tracks that got buried. Glow. Dance Wit' Me. Hard to Get.</div></div>
-          <div><div class="k">Station News</div><div class="mag-also-title">STV Radiomeltdown — We're Live</div><div class="d">Independent. Broadcasting. Always on. Say "Alexa, play Radiomeltdown."</div></div>
-        </div>
-      </div>
-
-      <div class="mag-foot">
-        <div><div class="n">The Static</div><div class="m">Issue 02 · May 2026 · Culture &amp; Community</div></div>
-        <div class="m">An STV Radiomeltdown Publication · Lithonia, GA</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- NEWSLETTER: Issue 01 · AI Music cover story -->
-  <div class="static-newsletter-wrap" id="ai-music-story">
-    <div class="mag-wrap">
-      <div class="mag-mast">
-        <div class="mag-kicker" style="border-bottom:0.5px solid #e8002d;">Vol. 1 · Issue 01 · The Static · STV Radiomeltdown · Lithonia, GA</div>
-        <div class="mag-nameplate">The Static</div>
-        <div class="mag-tagline" style="color:#e8002d;">Where music meets the moment</div>
-        <div class="mag-nav" style="border-top:0.5px solid #e8002d;color:#e8002d;">
-          <span>Music</span><span>Technology</span><span>Culture</span><span>Industry</span>
-        </div>
-      </div>
-
-      <div class="mag-body">
-        <div class="mag-badge-row">
-          <span class="mag-badge" style="background:#e8002d;">Cover Story</span>
-          <span class="mag-cat">Music &amp; Technology</span>
-        </div>
-        <div class="mag-rule"></div>
-        <div class="mag-cover-title">Same Song, Different Verse: AI Music and the Ghost of the Synthesizer Wars</div>
-        <div class="mag-byline"><i style="background:#e8002d;"></i>By The Static &nbsp;&nbsp; 8 min read</div>
-
-        <div class="mag-art" style="background:#111;">
-          <div>
-            <div class="line" style="background:#e8002d;"></div>
-            <div class="t">Issue 01 — The Static</div>
-            <div class="s">Cover Story · AI Music</div>
-            <div class="line b" style="background:#e8002d;"></div>
-          </div>
-        </div>
-
-        <p class="mag-p">Musicians are fighting back against artificial intelligence — but history says they've been here before. More than 1,000 musicians, including Paul McCartney, signed a protest aimed squarely at AI-generated music. Billie Eilish, Nicki Minaj, and Pearl Jam have all added their names to open letters denouncing what they call an attack on human creativity.</p>
-
-        <div class="mag-quote" style="border-left:3px solid #e8002d;background:#111;">
-          <div class="mag-pull">"People didn't think it was real music — they thought machines did it."</div>
-        </div>
-
-        <p class="mag-p">But this isn't the first time the industry has waged war on a machine. Scroll back to 1982, and the music world was having nearly the exact same fight — just with synthesizers instead of algorithms. The British Musicians' Union attempted to ban synths outright. Queen printed "No Synthesizers!" on four album sleeves.</p>
-        <p class="mag-p" style="margin-bottom:1.5rem;">Sound familiar? The question now is whether AI is simply the next synth — or something categorically different.</p>
-
-        <div class="mag-divider"></div>
-        <div class="mag-also-h" style="color:#e8002d;">Also in this issue</div>
-        <div class="mag-also-grid">
-          <div><div class="k">Industry</div><div class="mag-also-title">The AI Acts Gaming the Billboard Charts</div><div class="d">Six AI-assisted acts have appeared on major charts — and that number is likely higher.</div></div>
-          <div><div class="k">Deep Dive</div><div class="mag-also-title">The Velvet Sundown: Music's Greatest Troll Job</div><div class="d">An AI "band" racked up a million Spotify plays before anyone noticed.</div></div>
-          <div><div class="k">Picks</div><div class="mag-also-title">New Human-Made Releases Worth Your Stream</div><div class="d">The best new music this week — guaranteed no robots involved.</div></div>
-          <div><div class="k">Then &amp; Now</div><div class="mag-also-title">Synth-Pop vs. AI Pop: A Listening Guide</div><div class="d">Can you hear the difference? Classic electronic music beside today's AI tracks.</div></div>
-        </div>
-      </div>
-
-      <div class="mag-foot">
-        <div><div class="n">The Static</div><div class="m">Issue 01 · Music &amp; Technology</div></div>
-        <div class="m">An STV Radiomeltdown Publication · Lithonia, GA</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- FAIRE FARE -->
-  <div style="margin-top:3rem;">
-    <p class="section-label" style="margin-bottom:1rem;">Featured Partner</p>
-    <div class="faire-fare-card">
-      <img class="ff-image" src="https://fairefaretravels.github.io/agent-sanecamack/fairefaretravels1.jpeg" alt="Faire Fare Travels — Positano, Italy" loading="lazy" onerror="this.style.display='none'">
-      <div class="ff-content">
-        <p class="ff-eyebrow">✈ Travel · Luxury · Honest Prices</p>
-        <h3 class="ff-title">Faire Fare<br>Travels</h3>
-        <p class="ff-tagline">Go further. Spend smarter. Curated flights, hotels, and all-inclusive escapes — without the markup. Boutique stays to five-star properties, built for people who move with intention.</p>
-        <a href="agent-sanecamack/" target="_blank" rel="noopener" class="ff-btn">Plan Your Trip →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- THE STATIC VIDEO MID -->
-<section id="static-video">
-  <div class="static-video-inner">
-    <div>
-      <p class="section-label">On Air</p>
-      <h2 class="section-title">The Static<br>Live &amp; On Demand</h2>
-      <div class="section-rule"></div>
-      <p style="font-size:0.9rem;color:var(--muted);line-height:1.65;margin-bottom:1.5rem;">Every interview. Every session. Every deep cut — streaming from the G4E Movement Studio in Lithonia, GA. No algorithm. No middleman. Just the real thing.</p>
-      <a href="https://radiomeltdown.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:0.6rem;background:transparent;border:1px solid var(--red);color:var(--red);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.8rem;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;padding:0.75rem 1.5rem;transition:all 0.2s;" onmouseover="this.style.background='var(--red)';this.style.color='var(--white)'" onmouseout="this.style.background='transparent';this.style.color='var(--red)'">▶ Listen Live</a>
+      <p class="meta" style="margin-top:0.7rem;">Tony Green at Vinyl Fest 2026 · Detroit</p>
     </div>
     <div>
-      <div class="static-video-embed">
-        <iframe src="https://www.youtube.com/embed/videoseries?list=PLQ9p6GARi5fDbBC-zfAVIv3-C64qefM_H&rel=0&modestbranding=1" title="The Static — STV Radiomeltdown" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <div style="position:relative;padding-bottom:56.25%;background:#000;border:1px solid var(--line);">
+        <iframe src="https://www.youtube.com/embed/PZvK-o7g5mY?rel=0&modestbranding=1" title="Professor Griff Exclusive Interview" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
       </div>
-      <p style="font-family:'Barlow Condensed',sans-serif;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-top:0.75rem;">STV Radiomeltdown · G4E Movement Studio · Lithonia, GA</p>
+      <p class="meta" style="margin-top:0.7rem;">Professor Griff · Exclusive Interview</p>
+    </div>
+    <div>
+      <div style="position:relative;padding-bottom:56.25%;background:#000;border:1px solid var(--line);">
+        <iframe src="https://www.youtube.com/embed/DfmDOVNPk7M" title="G-Side — Detroit" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+      </div>
+      <p class="meta" style="margin-top:0.7rem;">From G-Side to Suno · Detroit</p>
+    </div>
+    <div>
+      <div style="position:relative;padding-bottom:56.25%;background:#000;border:1px solid var(--line);">
+        <iframe src="https://www.youtube.com/embed/videoseries?list=PLQ9p6GARi5fD6uTCIuUC17ZQA7KN_wkm4&rel=0&modestbranding=1" title="Rick James Deep Cuts Playlist" loading="lazy" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe>
+      </div>
+      <p class="meta" style="margin-top:0.7rem;">Lost in the Sauce: Rick James · Deep Cuts</p>
     </div>
   </div>
 </section>
 
-<!-- B2B -->
-<section id="dedicated-player">
-  <div class="b2b-inner">
-    <div class="b2b-grid">
-      <div>
-        <p class="section-label">Built for Organizations</p>
-        <h2 class="section-title">Your Audience.<br>Your Channel.<br>No Algorithm.</h2>
-        <div class="section-rule"></div>
-        <p class="b2b-pitch">Social media competes for your congregation's attention. Luxury brands lose control of the conversation. STV Radiomeltdown builds dedicated audio and broadcast players — so your community hears exactly what you want, when you want, without the noise.</p>
-        <ul class="b2b-features">
-          <li>Private, branded audio player — your URL, your look</li>
-          <li>No ads from competitors, no algorithm pulling people away</li>
-          <li>Schedule live programming, sermons, or exclusive drops</li>
-          <li>Audience stays in your ecosystem, not scrolling past</li>
-          <li>Embed anywhere — website, app, email, or QR code</li>
-          <li>Powered by the G4E Movement Studio broadcast infrastructure</li>
-        </ul>
-      </div>
-      <div class="b2b-right">
-        <div class="audience-card gold">
-          <div class="audience-icon">◆</div>
-          <h4 class="audience-title">Luxury Brands &amp; Boutique Houses</h4>
-          <p class="audience-desc">Ambient audio, curated playlists, and brand-voice broadcasting for high-end retail, hospitality, and events. Your clientele hears the world you've built — not a competitor's ad.</p>
-        </div>
-        <div class="audience-card">
-          <div class="audience-icon">🎙</div>
-          <h4 class="audience-title">Shows, Networks &amp; Collectives</h4>
-          <p class="audience-desc">Add your show to the STV Network. Built-in audience, live stream infrastructure, and a home for your content that grows with you.</p>
-        </div>
-      </div>
+<!-- PARTNERS / ORGANIZATIONS -->
+<section id="partners" style="padding:5rem 1.5rem;border-top:1px solid var(--line);max-width:1200px;margin:0 auto;">
+  <p class="kicker">Featured Partner</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;align-items:center;background:var(--panel);border:1px solid var(--line);margin-bottom:4rem;">
+    <img src="https://fairefaretravels.github.io/agent-sanecamack/fairefaretravels1.jpeg" alt="Faire Fare Travels, Positano, Italy" loading="lazy" onerror="this.style.display='none'" style="width:100%;aspect-ratio:4/3;object-fit:cover;">
+    <div style="padding:2rem;">
+      <p class="kicker gold">Travel · Luxury · Honest Prices</p>
+      <h3 style="font-size:2.4rem;margin-bottom:0.8rem;">Faire Fare Travels</h3>
+      <p style="color:var(--text-2);margin-bottom:1.6rem;">Curated flights, hotels and all-inclusive escapes without the markup. Boutique stays to five-star properties, built for people who move with intention.</p>
+      <a href="agent-sanecamack/" target="_blank" rel="noopener" class="btn ghost">Plan your trip →</a>
+    </div>
+  </div>
+
+  <p class="kicker">Built for Organizations</p>
+  <h2 style="font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:1rem;">Your audience. Your channel. No algorithm.</h2>
+  <p style="color:var(--text-2);max-width:700px;margin-bottom:2rem;">STV Radiomeltdown builds dedicated audio and broadcast players, so your community hears what you want, when you want it, without the noise.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.2rem;">
+    <div style="background:var(--panel);border-left:4px solid var(--gold);padding:1.6rem;">
+      <h3 style="font-size:1.4rem;margin-bottom:0.5rem;">Luxury brands &amp; boutique houses</h3>
+      <p style="color:var(--text-2);">Ambient audio, curated playlists and brand-voice broadcasting for retail, hospitality and events.</p>
+    </div>
+    <div style="background:var(--panel);border-left:4px solid var(--red);padding:1.6rem;">
+      <h3 style="font-size:1.4rem;margin-bottom:0.5rem;">Shows, networks &amp; collectives</h3>
+      <p style="color:var(--text-2);">Add your show to the STV Network, with a built-in audience and live stream infrastructure.</p>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-logo">STV <span>Radio</span>Meltdown</div>
-  <ul class="footer-links">
-    <li><a href="https://radiomeltdown.com" target="_blank" rel="noopener">Listen Live</a></li>
-    <li><a href="#the-static">The Static</a></li>
-    <li><a href="#static-video">Watch</a></li>
-  </ul>
-  <p class="footer-copy">© 2026 STV Radiomeltdown · G4E Movement Studio · Lithonia, GA · 470-774-2370</p>
+<footer class="site-foot">
+  <a href="/NewsStory/" class="brand">STV <span>Radio</span>Meltdown</a>
+  <a href="https://radiomeltdown.com" target="_blank" rel="noopener" class="back-link">Listen Live</a>
+  <p>© 2026 STV Radiomeltdown · G4E Movement Studio · Lithonia, GA · 470-774-2370</p>
 </footer>
 
-<script>
-  // Tab filtering — data-month can hold several space-separated tags
-  const tabs = document.querySelectorAll('.tab-btn');
-  const cards = document.querySelectorAll('.issue-card');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const month = tab.dataset.month;
-      cards.forEach(card => {
-        const tags = (card.dataset.month || '').split(' ');
-        card.classList.toggle('visible', month === 'all' || tags.includes(month));
-      });
-    });
-  });
-
-  // Pause hero video when off-screen
-  if ('IntersectionObserver' in window) {
-    const videoObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.play().catch(() => {}); }
-        else { entry.target.pause(); }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('video').forEach(v => videoObserver.observe(v));
-  }
-
-  // Smooth scroll hero CTA
-  document.querySelector('.hero-cta').addEventListener('click', e => {
-    e.preventDefault();
-    document.querySelector('#the-static').scrollIntoView({ behavior: 'smooth' });
-  });
-</script>
+<script src="/NewsStory/assets/static.js"></script>
 </body>
 </html>
