@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grants & Funding Office | STV</title>
+<style>
+:root{
+  --bg:#0b0b0d;--panel:#151519;--panel2:#1d1d22;
+  --line:#303037;--gold:#c9a24a;--text:#f4f1e9;
+  --muted:#aaa6a0;--green:#65c995;--red:#e58b83;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:15px Arial,sans-serif}
+header{padding:28px 5%;border-bottom:1px solid var(--line);
+background:#101013}
+.eyebrow{color:var(--gold);letter-spacing:3px;font-size:11px}
+h1{font-size:clamp(28px,5vw,48px);margin:10px 0}
+h2{font-size:20px;margin:0 0 15px}
+h3{margin:0 0 8px}
+p{color:var(--muted);line-height:1.6}
+main{max-width:1250px;margin:auto;padding:25px 4% 70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.panel,.stat,.opportunity,.business{
+background:var(--panel);border:1px solid var(--line);
+border-radius:12px;padding:18px}
+.stat strong{display:block;font-size:30px;color:var(--gold);margin-top:8px}
+section{margin-top:30px}
+label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}
+input,select,textarea{
+width:100%;padding:12px;border:1px solid var(--line);
+border-radius:7px;background:#101014;color:var(--text);
+font:inherit}
+textarea{min-height:80px}
+button,.link{
+display:inline-block;background:var(--gold);color:#17130b;
+border:0;border-radius:7px;padding:11px 15px;
+font-weight:bold;text-decoration:none;cursor:pointer;margin-top:10px
+}
+button.secondary{background:var(--panel2);color:var(--text);
+border:1px solid var(--line)}
+button.danger{background:#482a2a;color:#fff}
+.tag{display:inline-block;font-size:11px;padding:5px 8px;
+border:1px solid var(--line);border-radius:20px;color:var(--gold)}
+.amount{font-size:25px;font-weight:bold;color:var(--green);margin:10px 0}
+.meta{font-size:12px;color:var(--muted);line-height:1.7}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.toolbar{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.opportunity{display:flex;flex-direction:column;gap:8px}
+.opportunity .actions{margin-top:auto}
+.business{border-left:3px solid var(--gold)}
+small{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+footer{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:600px){.toolbar{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+<div class="eyebrow">STV BUSINESS OPERATIONS</div>
+<h1>Grants & Funding Office</h1>
+<p>Find capital. Position each business. Build the application.
+Track every dollar.</p>
+<div class="tag">FUNDING DEPARTMENT · 2027</div>
+</header>
+
+<main>
+<div class="grid">
+<div class="stat">Opportunities tracked<strong id="count">0</strong></div>
+<div class="stat">Applications in progress<strong id="active">0</strong></div>
+<div class="stat">Potential funding<strong id="total">$0</strong></div>
+<div class="stat">Businesses positioned<strong id="profiles">9</strong></div>
+</div>
+
+<section>
+<h2>Executive Funding Brief</h2>
+<div class="panel">
+<h3>Our operating strategy</h3>
+<p>Research funding opportunities, match each opportunity to a
+specific business, verify eligibility, prepare documents and
+track applications. Never confuse grants with loans or tax credits.</p>
+<p><b>Approval rule:</b> No application is submitted, no money is
+spent, and no legal representation is made without owner approval.</p>
+</div>
+</section>
+
+<section>
+<h2>Business Funding Profiles</h2>
+<div class="grid" id="businesses"></div>
+</section>
+
+<section>
+<h2>Funding Opportunities</h2>
+<div class="toolbar">
+<input id="search" placeholder="Search grants, programs, businesses...">
+<select id="filter">
+<option value="all">All opportunities</option>
+<option value="Grant">Grants</option>
+<option value="Loan">Loans</option>
+<option value="Tax Credit">Tax credits</option>
+<option value="Contract">Contracts</option>
+</select>
+</div>
+<div class="grid" id="opportunities" style="margin-top:15px"></div>
+</section>
+
+<section>
+<h2>Add an Opportunity</h2>
+<div class="panel">
+<label>Program name</label><input id="newName">
+<label>Funding type</label>
+<select id="newType">
+<option>Grant</option><option>Loan</option>
+<option>Tax Credit</option><option>Contract</option>
+<option>Reimbursement</option>
+</select>
+<label>Maximum amount</label><input id="newAmount" placeholder="5000">
+<label>Deadline</label><input id="newDeadline" type="date">
+<label>Best matching business</label>
+<select id="newBusiness"></select>
+<label>Official application or information URL</label>
+<input id="newUrl" placeholder="https://">
+<label>Eligibility notes</label><textarea id="newNotes"></textarea>
+<button onclick="addOpportunity()">Add to funding board</button>
+</div>
+</section>
+
+<section>
+<h2>Application Pipeline</h2>
+<div class="panel">
+<label>Filter applications</label>
+<select id="statusFilter" onchange="render()">
+<option value="all">All statuses</option>
+<option>Researching</option><option>Eligibility Check</option>
+<option>Preparing</option><option>Ready for Approval</option>
+<option>Submitted</option><option>Awarded</option>
+<option>Declined</option><option>Not Eligible</option>
+</select>
+<div id="pipeline" style="margin-top:15px"></div>
+</div>
+</section>
+
+<section>
+<h2>Department Checklist</h2>
+<div class="panel" id="checklist">
+<label><input type="checkbox"> Verify legal business entity and EIN</label>
+<label><input type="checkbox"> Verify Georgia registration status</label>
+<label><input type="checkbox"> Confirm business address and county</label>
+<label><input type="checkbox"> Prepare business bank documentation</label>
+<label><input type="checkbox"> Prepare project descriptions</label>
+<label><input type="checkbox"> Prepare itemized project budgets</label>
+<label><input type="checkbox"> Gather ownership and financial records</label>
+<label><input type="checkbox"> Verify match requirements</label>
+<label><input type="checkbox"> Review final application with owner</label>
+</div>
+</section>
+
+<section>
+<h2>Funding Department Rules</h2>
+<div class="panel">
+<p>1. Every opportunity must have an official source.</p>
+<p>2. Every deadline must be verified before work begins.</p>
+<p>3. Every business receives its own funding profile.</p>
+<p>4. No grant is marked eligible until requirements are checked.</p>
+<p>5. Loans, grants, tax credits and reimbursements stay separate.</p>
+<p>6. No application is submitted without owner authorization.</p>
+<p>7. No false nonprofit status, revenue figures or impact claims.</p>
+</div>
+</section>
+
+<div class="actions">
+<button class="secondary" onclick="exportData()">Export funding records</button>
+<button class="secondary" onclick="document.getElementById('importFile').click()">Import records</button>
+<input id="importFile" type="file" accept=".json" hidden onchange="importData(event)">
+</div>
+</main>
+<footer>STV BUSINESS OPERATIONS · GRANTS & FUNDING OFFICE</footer>
+
+<script>
+const businesses=[
+["The Static","Journalism, arts reporting, cultural storytelling","TheStatic"],
+["Radio Meltdown / MACKINTHEDARK","Music, broadcasting, artist development","radio"],
+["SENSTACK","Entrepreneurship education and workforce development","senstack"],
+["Ruby's Closet","Fashion, retail and commerce technology","rubyscloset"],
+["Film & Production","Independent film and media production","wiseman-film"],
+["Real Estate / H4H","Housing education and community development","RealEstate"],
+["My Beauty Box","Product retail and export development",""],
+["Mobile Charging Vending","Equipment and small-business development",""],
+["Mack Magic Mobile Bar","Mobile hospitality and entrepreneurship",""]
+];
+
+let opportunities=[
+{
+name:"Fulton County 2027 Arts Contracts for Services",
+type:"Grant",amount:50000,deadline:"2027-02-15",
+business:"The Static",
+status:"Researching",
+url:"https://www.fultoncountyga.gov/News/2026/12/23/2027-Arts-Funding-Application-Available",
+notes:"Awards $1,000-$50,000. Eligible artists and qualifying organizations. Must benefit Fulton County residents. Two submissions required: WebGrants and BidNet. Verify applicant category."
+},
+{
+name:"Georgia Council for the Arts Project Grant",
+type:"Grant",amount:5000,deadline:"2027-02-05",
+business:"Radio Meltdown / MACKINTHEDARK",
+status:"Eligibility Check",
+url:"https://georgia.org/industries/arts/grants/project",
+notes:"$1,000-$5,000. 50% match. Applicant must be an eligible nonprofit, public entity, school, library or college. For an arts project, not ordinary business expenses."
+},
+{
+name:"Georgia Arts Education Program Grant",
+type:"Grant",amount:5000,deadline:"2027-02-05",
+business:"SENSTACK",
+status:"Researching",
+url:"https://georgia.org/industries/arts/grants/arts-education",
+notes:"K-12 arts education including music and media arts. 50% match. Requires eligible applicant entity. Could fit a structured youth media education project with a qualified partner."
+},
+{
+name:"National Endowment for the Arts - Grants for Arts Projects",
+type:"Grant",amount:100000,deadline:"2027-02-11",
+business:"The Static",
+status:"Researching",
+url:"https://www.arts.gov/grants/grants-for-arts-projects",
+notes:"February cycle. Eligible 501(c)(3), government or tribal applicants only. Five years of arts programming, $20,000 expenses and 1:1 match. Two-stage submission; Part 2 deadline February 24."
+},
+{
+name:"DeKalb County Business Growth Accelerator",
+type:"Contract",amount:0,deadline:"",
+business:"SENSTACK",
+status:"Researching",
+url:"https://dekalbcountyga.gov/departments/community-development/economic-development",
+notes:"Business coaching, planning, access to capital and contracting support. Eligible if operating in DeKalb or owner lives in DeKalb. Not a grant award."
+},
+{
+name:"Decide DeKalb Small Business Loan Fund",
+type:"Loan",amount:150000,deadline:"",
+business:"Ruby's Closet",
+status:"Researching",
+url:"https://www.decidedekalb.com/grow-your-business/",
+notes:"Loans advertised from $50,000 to $150,000. DeKalb County small-business financing. Not a grant. Verify current intake and underwriting."
+},
+{
+name:"Decatur Commercial Grants",
+type:"Grant",amount:0,deadline:"2027-01-11",
+business:"Ruby's Closet",
+status:"Eligibility Check",
+url:"https://www.decaturga.com/ed/page/commercial-grants-program-small-business-decatur-georgia",
+notes:"Next window January 11-February 1, 2027. Only businesses or commercial properties meeting City of Decatur location criteria."
+}
+];
+
+function save(){
+localStorage.setItem("stv_grants_opportunities",JSON.stringify(opportunities));
+}
+function money(n){
+return n?"$"+Number(n).toLocaleString():"Not specified";
+}
+function renderBusinesses(){
+document.getElementById("businesses").innerHTML=businesses.map(b=>
+`<div class="business"><h3>${b[0]}</h3><p>${b[1]}</p>
+<small>Repo folder: ${b[2]||"Profile to be created"}</small></div>`
+).join("");
+document.getElementById("newBusiness").innerHTML=
+businesses.map(b=>`<option>${b[0]}</option>`).join("");
+}
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+const type=document.getElementById("filter").value;
+const status=document.getElementById("statusFilter").value;
+const filtered=opportunities.filter(o=>
+(type==="all"||o.type===type)&&
+(o.name+" "+o.business+" "+o.notes).toLowerCase().includes(q));
+document.getElementById("opportunities").innerHTML=filtered.map(o=>{
+const i=opportunities.indexOf(o);
+return `<div class="opportunity">
+<span class="tag">${o.type}</span><h3>${o.name}</h3>
+<div class="amount">${money(o.amount)}</div>
+<div class="meta">Business: ${o.business}<br>
+Deadline: ${o.deadline||"Not listed"}<br>Status: ${o.status}</div>
+<p>${o.notes}</p>
+<label>Application status</label>
+<select onchange="setStatus(${i},this.value)">
+${["Researching","Eligibility Check","Preparing","Ready for Approval","Submitted","Awarded","Declined","Not Eligible"].map(s=>
+`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}
+</select>
+<div class="actions">
+<a class="link" href="${o.url}" target="_blank" rel="noopener">Official source</a>
+<button class="secondary" onclick="removeOpportunity(${i})">Remove</button>
+</div></div>`;
+}).join("")||"<p>No matching opportunities.</p>";
+document.getElementById("pipeline").innerHTML=opportunities
+.filter(o=>status==="all"||o.status===status)
+.map(o=>`<p><b>${o.name}</b><br><small>${o.business} · ${o.status}</small></p>`).join("")||"No applications in this stage.";
+document.getElementById("count").textContent=opportunities.length;
+document.getElementById("active").textContent=opportunities.filter(o=>["Preparing","Ready for Approval","Submitted"].includes(o.status)).length;
+document.getElementById("total").textContent=money(opportunities.reduce((a,o)=>a+Number(o.amount||0),0));
+}
+function setStatus(i,s){opportunities[i].status=s;save();render()}
+function removeOpportunity(i){if(confirm("Remove this funding opportunity?")){opportunities.splice(i,1);save();render()}}
+function addOpportunity(){
+const name=document.getElementById("newName").value.trim();
+const url=document.getElementById("newUrl").value.trim();
+if(!name||!url){alert("Add a program name and official source URL.");return}
+opportunities.push({
+name,type:document.getElementById("newType").value,
+amount:Number(document.getElementById("newAmount").value)||0,
+deadline:document.getElementById("newDeadline").value,
+business:document.getElementById("newBusiness").value,
+status:"Researching",url,
+notes:document.getElementById("newNotes").value
+});
+save();render();document.getElementById("newName").value="";
+document.getElementById("newAmount").value="";
+document.getElementById("newUrl").value="";
+document.getElementById("newNotes").value="";
+}
+function exportData(){
+const blob=new Blob([JSON.stringify({opportunities,businesses},null,2)],{type:"application/json"});
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+a.download="stv-funding-records.json";a.click();URL.revokeObjectURL(a.href);
+}
+function importData(e){
+const file=e.target.files[0];if(!file)return;
+const reader=new FileReader();
+reader.onload=()=>{
+try{const data=JSON.parse(reader.result);
+if(!Array.isArray(data.opportunities))throw Error();
+opportunities=data.opportunities;save();render();
+}catch{alert("That file is not a valid funding export.")}};
+reader.readAsText(file);
+}
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("filter").addEventListener("change",render);
+const stored=localStorage.getItem("stv_grants_opportunities");
+if(stored){try{opportunities=JSON.parse(stored)}catch{}}
+renderBusinesses();render();
+</script>
+</body>
+</html>
