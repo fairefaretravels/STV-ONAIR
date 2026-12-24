@@ -1,0 +1,161 @@
+/* THE STATIC — shared styles for the index and every article folder.
+   Contrast goals: body text >= 7:1 on black, accents >= 4.5:1 when used as text. */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;900&family=Barlow:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+:root {
+  --bg: #0A0A0A;
+  --panel: #161616;
+  --line: #3A3A3A;
+  --text: #F4F1EA;        /* ~18:1 on --bg */
+  --text-2: #D6D1C7;      /* ~13:1 on --bg */
+  --red: #FF4655;         /* text-safe red, ~5.9:1 on --bg */
+  --red-btn: #C8001A;     /* button fill, white text ~5.8:1 */
+  --green: #6BE3A6;       /* text-safe green, ~12:1 on --bg */
+  --green-btn: #1E7A4C;   /* button fill, white text ~5.4:1 */
+  --gold: #F2C85B;        /* ~11:1 on --bg */
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--text);
+  font-family: 'Barlow', system-ui, sans-serif; font-size: 18px; line-height: 1.7;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* ---------- NAV (dropdown on every size) ---------- */
+.topbar {
+  position: fixed; inset: 0 0 auto 0; z-index: 100; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.5rem; background: rgba(10,10,10,0.96); border-bottom: 1px solid var(--line);
+}
+.brand {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 1.15rem;
+  letter-spacing: 0.14em; text-decoration: none; text-transform: uppercase;
+}
+.brand span { color: var(--red); }
+.menu-btn {
+  display: inline-flex; align-items: center; gap: 0.6rem; cursor: pointer;
+  background: transparent; color: var(--text); border: 1px solid var(--text-2);
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.95rem;
+  letter-spacing: 0.14em; text-transform: uppercase; padding: 0.55rem 1rem; min-height: 44px;
+}
+.menu-btn:hover { border-color: var(--gold); color: var(--gold); }
+.menu-btn .bars { display: inline-grid; gap: 4px; }
+.menu-btn .bars i { display: block; width: 18px; height: 2px; background: currentColor; }
+.menu {
+  position: fixed; top: 64px; right: 0; z-index: 99; width: min(360px, 100%);
+  background: #101010; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  padding: 0.5rem 0; list-style: none; display: none;
+  box-shadow: 0 24px 48px rgba(0,0,0,0.6);
+}
+.menu.open { display: block; }
+.menu a {
+  display: flex; justify-content: space-between; align-items: center; min-height: 52px;
+  padding: 0.75rem 1.5rem; text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.05rem;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--text);
+  border-left: 3px solid transparent;
+}
+.menu a:hover, .menu a:focus-visible { background: #1c1c1c; border-left-color: var(--red); }
+.menu a small { font-family: 'Barlow', sans-serif; font-weight: 400; font-size: 0.8rem; letter-spacing: 0; text-transform: none; color: var(--text-2); }
+
+/* ---------- TV STATIC EFFECT ---------- */
+/* Animated grain: a noise texture that jumps in steps, like a dead channel. */
+.static-fx { position: relative; isolation: isolate; overflow: hidden; }
+.static-fx::before {
+  content: ''; position: absolute; inset: -50%; z-index: 2; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: screen; opacity: 0.22;
+  animation: grain 0.55s steps(4) infinite;
+}
+/* Scanlines */
+.static-fx::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px);
+}
+@keyframes grain {
+  0%   { transform: translate(0,0); }
+  25%  { transform: translate(-4%,3%); }
+  50%  { transform: translate(3%,-5%); }
+  75%  { transform: translate(-2%,6%); }
+  100% { transform: translate(5%,-2%); }
+}
+/* Headline flicker */
+.flicker { animation: flicker 3.2s infinite; }
+@keyframes flicker {
+  0%, 92%, 100% { opacity: 1; text-shadow: none; }
+  93% { opacity: 0.55; text-shadow: 2px 0 var(--red), -2px 0 #00e0ff; }
+  94% { opacity: 1; text-shadow: -3px 0 var(--red), 3px 0 #00e0ff; }
+  96% { opacity: 0.7; text-shadow: none; }
+}
+/* Static burst on hover of a story photo */
+.story-photo img { transition: filter 0.3s ease, transform 0.6s ease; }
+.story:hover .story-photo img, .story:focus-within .story-photo img { filter: contrast(1.1) brightness(0.9); transform: scale(1.03); }
+.story-photo .static-fx::before { opacity: 0; transition: opacity 0.25s; }
+.story:hover .story-photo .static-fx::before, .story:focus-within .story-photo .static-fx::before { opacity: 0.35; }
+
+@media (prefers-reduced-motion: reduce) {
+  .static-fx::before, .flicker { animation: none; }
+  .story-photo img { transition: none; }
+}
+
+/* ---------- SHARED TYPE ---------- */
+.kicker {
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.9rem;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); margin-bottom: 0.5rem;
+}
+.kicker.red { color: var(--red); }
+.kicker.gold { color: var(--gold); }
+h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; text-transform: uppercase; line-height: 1.02; }
+.meta { font-size: 0.95rem; color: var(--text-2); }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 48px;
+  background: var(--red-btn); color: #fff; text-decoration: none;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1rem;
+  letter-spacing: 0.12em; text-transform: uppercase; padding: 0.75rem 1.4rem;
+}
+.btn:hover { background: #a00015; }
+.btn.green { background: var(--green-btn); }
+.btn.green:hover { background: #165c39; }
+.btn.ghost { background: transparent; border: 2px solid var(--gold); color: var(--gold); }
+.btn.ghost:hover { background: var(--gold); color: #0A0A0A; }
+
+/* ---------- ARTICLE PAGE ---------- */
+.article-hero { position: relative; height: 72vh; min-height: 440px; margin-top: 64px; }
+.article-hero img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.article-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #0A0A0A 0%, rgba(10,10,10,0.55) 45%, rgba(10,10,10,0.15) 100%); }
+.article-hero .hero-text { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 0 1.5rem 2.5rem; max-width: 980px; margin: 0 auto; }
+.article-hero h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); margin-bottom: 0.6rem; }
+.article {
+  max-width: 760px; margin: 0 auto; padding: 2rem 1.5rem 5rem;
+}
+.article p { margin-bottom: 1.35rem; color: var(--text); }
+.article p.lede { font-size: 1.22rem; color: var(--text); }
+.article h2 { font-size: 1.8rem; margin: 2.5rem 0 1rem; color: var(--text); }
+.pull {
+  border-left: 4px solid var(--green); padding: 0.9rem 1.4rem; margin: 2rem 0;
+  background: var(--panel); font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 1.3rem; line-height: 1.5; color: var(--text);
+}
+.pull cite { display: block; margin-top: 0.7rem; font-family: 'Barlow Condensed', sans-serif; font-style: normal; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); }
+.article-foot { max-width: 760px; margin: 0 auto; padding: 0 1.5rem 4rem; display: flex; gap: 1rem; flex-wrap: wrap; }
+.back-link { color: var(--gold); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+.bylines { font-family: 'Barlow Condensed', sans-serif; font-size: 0.95rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2); margin-top: 0.8rem; }
+
+/* ---------- SITE FOOTER ---------- */
+footer.site-foot { padding: 3rem 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.2rem; }
+.site-foot .brand { font-size: 1.1rem; }
+.site-foot p { font-size: 0.95rem; color: var(--text-2); width: 100%; }
+
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .topbar { padding: 0 1rem; }
+  .menu { width: 100%; }
+}
