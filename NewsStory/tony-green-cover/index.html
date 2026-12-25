@@ -29,11 +29,11 @@
 </ul>
 
 <header class="article-hero static-fx">
-  <img src="/NewsStory/stvlogo1.jpg" alt="Tony T Money Green, Issue 02 cover">
+  <img src="/NewsStory/tony-green-cover/IMG_8141.JPG" alt="Tony T Money Green, Issue 02 cover photograph">
   <div class="hero-text">
     <p class="kicker">Issue 02 · Cover Story · Detroit Bass · May 2026</p>
     <h1>The Bass Line That Built G-Funk</h1>
-    <p class="bylines">By The Static · 10 min read</p>
+    <p class="bylines">By The Static</p>
   </div>
 </header>
 
@@ -48,6 +48,59 @@
   <p><strong>The story starts in Detroit, 1975.</strong> L.J. Reynolds of The Dramatics spotted a young Tony Green playing at a local club. After one audition, Tony had the bass chair for over 20 years, co-writing their last top 10 hit. In 1978 he co-wrote "One of Those Funky Things" for Parliament, one of the most sampled songs in hip-hop history.</p>
 
   <p>Then in 1993, he became band director at Death Row Records, powering <em>Doggystyle</em>, <em>All Eyez on Me</em>, and the Grammy-winning "Let Me Ride" remix. He was the man who walked George Clinton down the hallway and introduced him to Dr. Dre.</p>
+    <section class="gallery" aria-label="Tony T Money Green photo gallery">
+    <h2>Photos</h2>
+    <div class="gallery-frame">
+      <button class="gallery-btn prev" type="button" aria-label="Previous photo">‹</button>
+      <figure class="gallery-slide">
+        <img data-slide src="/NewsStory/tony-green-cover/tgreen.jpg" alt="Tony T Money Green, photo 1 of 4">
+      </figure>
+      <button class="gallery-btn next" type="button" aria-label="Next photo">›</button>
+    </div>
+    <p class="gallery-count" aria-live="polite"><span data-index>1</span> / 4</p>
+  </section>
+
+  <style>
+    .gallery h2 { margin-top: 2.5rem; }
+    .gallery-frame { position: relative; background: var(--panel); border: 1px solid var(--line); }
+    .gallery-slide { margin: 0; }
+    .gallery-slide img { width: 100%; max-height: 70vh; object-fit: contain; margin: 0 auto; background: #000; }
+    .gallery-btn {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+      width: 48px; height: 48px; border: 1px solid var(--text-2); background: rgba(10,10,10,0.8);
+      color: var(--text); font-size: 1.8rem; line-height: 1; cursor: pointer;
+    }
+    .gallery-btn:hover, .gallery-btn:focus-visible { border-color: var(--gold); color: var(--gold); }
+    .gallery-btn.prev { left: 0.5rem; }
+    .gallery-btn.next { right: 0.5rem; }
+    .gallery-count { margin-top: 0.6rem; font-size: 0.95rem; color: var(--text-2); }
+  </style>
+  <script>
+    (function () {
+      var photos = [
+        { src: '/NewsStory/tony-green-cover/tgreen.jpg', alt: 'Tony T Money Green, photo 1 of 4' },
+        { src: '/NewsStory/tony-green-cover/tgreenrage.png', alt: 'Tony T Money Green, photo 2 of 4' },
+        { src: '/NewsStory/tony-green-cover/tgreenstudio.jpg', alt: 'Tony T Money Green in the studio, photo 3 of 4' },
+        { src: '/NewsStory/tony-green-cover/tgreenvfest.jpg', alt: 'Tony T Money Green at Vinyl Fest, photo 4 of 4' }
+      ];
+      var gallery = document.querySelector('.gallery');
+      var img = gallery.querySelector('[data-slide]');
+      var count = gallery.querySelector('[data-index]');
+      var index = 0;
+      function show(i) {
+        index = (i + photos.length) % photos.length;
+        img.src = photos[index].src;
+        img.alt = photos[index].alt;
+        count.textContent = index + 1;
+      }
+      gallery.querySelector('.prev').addEventListener('click', function () { show(index - 1); });
+      gallery.querySelector('.next').addEventListener('click', function () { show(index + 1); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft') show(index - 1);
+        if (e.key === 'ArrowRight') show(index + 1);
+      });
+    })();
+  </script>
 </article>
 
 <div class="article-foot">
