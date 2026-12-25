@@ -1,1 +1,98 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STV Social Content Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#090a0d;--panel:#12141a;--line:#30333c;--ink:#f4f4f4;--muted:#a4a7b0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:auto;padding:30px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(25px,5vw,38px);letter-spacing:-1px;margin:5px 0}
+header p{color:var(--muted);margin:0;max-width:600px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+button,a.btn{border:1px solid var(--line);background:#1b1e25;color:var(--ink);padding:10px 13px;border-radius:8px;font:600 13px inherit;text-decoration:none;cursor:pointer}
+button.primary{background:#eee;color:#111;border-color:#eee}
+button:hover,a.btn:hover{border-color:#aaa}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{width:100%;min-width:900px;border-collapse:collapse}
+th{text-align:left;text-transform:uppercase;letter-spacing:1px;font-size:10px;color:var(--muted);padding:14px 12px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+input[type=text]{width:100%;min-width:125px;background:#0b0d11;color:var(--ink);border:1px solid #353944;border-radius:6px;padding:10px;font:inherit}
+input[type=file]{display:none}
+.small{font-size:12px;padding:8px 10px}
+.file-name{display:block;color:var(--muted);font-size:11px;margin-top:4px;max-width:150px;overflow-wrap:anywhere}
+.delete{color:#ffb5b5}
+.note{font-size:12px;color:var(--muted);margin-top:14px}
+.status{font-size:12px;color:#c9e8d5;min-height:18px;margin-top:10px}
+@media(max-width:600px){main{padding:22px 12px 40px}header{margin-bottom:18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div>
+  <div class="eyebrow">STV-ONAIR / Social & Public</div>
+  <h1>Social Content Planner</h1>
+  <p>Plan the content, choose the platform, then open its upload page or find media in Google Photos.</p>
+ </div>
+ <div class="toolbar">
+  <button class="primary" id="addRow">+ Add Row</button>
+  <button id="save">Save Planner</button>
+ </div>
+</header>
+<div class="table-wrap">
+<table>
+ <thead><tr><th>Type</th><th>Content</th><th>Platform</th><th>Link to Upload</th><th>Upload</th><th>Google Photos</th><th></th></tr></thead>
+ <tbody id="rows"></tbody>
+</table>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+<p class="note">Your planner saves in this browser on this device. Upload opens your device's file picker and displays the selected filename; it does not publish or transfer the file. Google Photos opens in a new tab.</p>
+</main>
+<script>
+const KEY='stv_social_content_planner_v1';
+const defaults=[
+ {type:'The Static',content:'Pictures content',platform:'YouTube',url:'https://www.youtube.com/upload'},
+ {type:'The Static',content:'Article promo',platform:'TikTok',url:'https://www.tiktok.com/upload'},
+ {type:'The Static',content:'Interview clip',platform:'Instagram',url:'https://www.instagram.com/'}
+];
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||defaults}catch(e){data=defaults}
+const rows=document.getElementById('rows');
+const status=document.getElementById('status');
+function safe(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ rows.innerHTML='';
+ data.forEach((item,index)=>{
+  const tr=document.createElement('tr');
+  tr.innerHTML=`
+   <td><input type="text" aria-label="Type" data-field="type" value="${safe(item.type)}"></td>
+   <td><input type="text" aria-label="Content" data-field="content" value="${safe(item.content)}"></td>
+   <td><input type="text" aria-label="Platform" data-field="platform" value="${safe(item.platform)}"></td>
+   <td><input type="text" aria-label="Link to upload" data-field="url" value="${safe(item.url)}"></td>
+   <td><button class="small upload" type="button">Upload</button><input class="file" type="file" accept="image/*,video/*"><span class="file-name">${safe(item.fileName||'')}</span></td>
+   <td><a class="btn small" href="https://photos.google.com/" target="_blank" rel="noopener">Find Media</a></td>
+   <td><button class="small delete" type="button" aria-label="Delete row">Delete</button></td>`;
+  tr.querySelectorAll('[data-field]').forEach(input=>input.addEventListener('input',e=>{data[index][e.target.dataset.field]=e.target.value}));
+  const file=tr.querySelector('.file');
+  tr.querySelector('.upload').addEventListener('click',()=>file.click());
+  file.addEventListener('change',()=>{data[index].fileName=file.files[0]?.name||'';tr.querySelector('.file-name').textContent=data[index].fileName});
+  tr.querySelector('.delete').addEventListener('click',()=>{data.splice(index,1);render();save(false)});
+  rows.appendChild(tr);
+ });
+}
+function save(show=true){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ if(show){status.textContent='Saved on this device.';setTimeout(()=>status.textContent='',2500)}
+}
+document.getElementById('addRow').addEventListener('click',()=>{data.push({type:'',content:'',platform:'',url:''});render()});
+document.getElementById('save').addEventListener('click',()=>save(true));
+render();
+</script>
+</body>
+</html>
