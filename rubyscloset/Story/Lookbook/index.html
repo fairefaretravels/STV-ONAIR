@@ -1,1 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2e0812">
+<title>Ruby's Closet | The Look Book</title>
+<meta name="description" content="Explore the Ruby's Closet fashion look book, presented by Tress, Ava, Gianna or Ruby.">
+<style>
+:root{
+  --wine:#5a0f1e;
+  --wine-deep:#2e0812;
+  --wine-panel:#3b0d17;
+  --gold:#d4af6a;
+  --gold-soft:#f1dca8;
+  --cream:#f7efe2;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--wine-deep);color:var(--cream);font-family:Georgia,"Times New Roman",serif;line-height:1.55}
+a{color:var(--gold)}
+button,select{font:inherit}
+.hero{position:relative;min-height:390px;display:flex;align-items:flex-end;overflow:hidden;background:#1a0509}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.53}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--wine-deep),rgba(46,8,18,.05) 78%)}
+.brand{position:absolute;z-index:2;top:22px;right:28px;text-align:right;color:var(--gold)}
+.brand b{display:block;font-size:2.6rem;font-weight:normal;line-height:1}
+.brand span{font-style:italic}
+.hero-copy{position:relative;z-index:1;padding:50px 7vw;max-width:850px}
+.eyebrow{color:var(--gold);letter-spacing:.23em;text-transform:uppercase;font-size:.72rem}
+h1,h2,h3{font-weight:normal;margin-top:0}
+h1{font-size:clamp(2.8rem,8vw,5.6rem);line-height:1.05;color:var(--gold-soft);margin:.15em 0}
+.hero-copy p{max-width:580px}
+main{max-width:1300px;margin:auto;padding:54px 5vw 80px}
+.intro{text-align:center;max-width:760px;margin:0 auto 28px}
+.intro h2{font-size:clamp(2rem,5vw,3rem);color:var(--gold-soft);margin:.25em 0}
+.presenter-panel{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:26px;align-items:center;max-width:820px;margin:30px auto 48px;padding:22px;background:linear-gradient(135deg,#4a0b19,#26060e);border:1px solid var(--gold)}
+.presenter-photo{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;display:block;border:1px solid var(--gold);background:#21060d}
+.presenter-controls label{display:block;color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;margin-bottom:8px}
+.presenter-controls select{width:100%;background:#21060d;color:var(--cream);border:1px solid var(--gold);padding:12px}
+.presenter-name{font-size:2rem;color:var(--gold-soft);margin:13px 0 0}
+.presenter-role{color:var(--gold);font-style:italic}
+.presenter-note{font-size:.9rem;color:rgba(247,239,226,.82);margin-bottom:0}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin:0 0 20px;padding-bottom:12px;border-bottom:1px solid rgba(212,175,106,.4)}
+.section-heading h2{font-size:1.8rem;color:var(--gold-soft);margin:0}
+.lookbook-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.look-card{margin:0;background:var(--wine-panel);border:1px solid rgba(212,175,106,.35);padding:8px;overflow:hidden}
+.look-card img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#21060d}
+.look-card figcaption{padding:9px 3px 4px;color:var(--gold-soft);font-size:.9rem;letter-spacing:.1em}
+.missing{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;color:var(--gold);font-size:.8rem;text-align:center;padding:12px;border:1px dashed rgba(212,175,106,.35);background:#21060d}
+footer{text-align:center;padding:30px 15px;color:var(--gold);border-top:1px solid rgba(212,175,106,.25)}
+.actions{text-align:center;margin:0 0 25px}
+.btn{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:10px 16px;cursor:pointer}
+.btn:hover{background:var(--gold);color:var(--wine-deep)}
+@media(max-width:900px){.lookbook-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+  main{padding:40px 4vw 60px}
+  .presenter-panel{grid-template-columns:118px 1fr;gap:15px;padding:14px}
+  .presenter-name{font-size:1.5rem}
+  .lookbook-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .hero{min-height:350px}
+}
+@media(max-width:380px){.presenter-panel{grid-template-columns:1fr}.presenter-photo{max-width:180px;margin:auto}}
+@media print{
+  body{background:white;color:#222}
+  .hero video,.actions{display:none}
+  .hero{min-height:180px;background:#3b0d17}
+  main{padding:20px}
+  .look-card,.presenter-panel{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <video src="51.mp4" autoplay muted loop playsinline poster="11.jpg"></video>
+  <div class="brand"><b>RC</b><span>Ruby's Closet</span></div>
+  <div class="hero-copy">
+    <div class="eyebrow">Venus Island · Style Archive</div>
+    <h1>Ruby's Closet</h1>
+    <p>Fashion is the entrance. Confidence is the statement. Explore the collection and let the ladies of Ruby's Closet bring each look to life.</p>
+  </div>
+</header>
 
+<main>
+  <section class="intro">
+    <div class="eyebrow">The Collection</div>
+    <h2>The Look Book</h2>
+    <p>Choose who will present the commentary. Their portrait and introduction will appear above the collection.</p>
+  </section>
+
+  <section class="presenter-panel" aria-label="Commentary presenter">
+    <img class="presenter-photo" id="presenterPhoto" src="11.jpg" alt="Tress presenter portrait">
+    <div class="presenter-controls">
+      <label for="presenterSelect">Commentary presented by</label>
+      <select id="presenterSelect">
+        <option value="tress">Tress</option>
+        <option value="ava">Ava</option>
+        <option value="gianna">Gianna</option>
+        <option value="ruby">Ruby</option>
+      </select>
+      <h3 class="presenter-name" id="presenterName">Tress</h3>
+      <div class="presenter-role" id="presenterRole">Glamour, romance &amp; the spotlight</div>
+      <p class="presenter-note">Switch the presenter from the dropdown whenever you want a different voice introducing the looks.</p>
+    </div>
+  </section>
+
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">Ruby's Closet Collection</div>
+      <h2>Featured Looks</h2>
+    </div>
+    <div class="actions"><button class="btn" onclick="window.print()">Print / Save as PDF</button></div>
+  </div>
+
+  <section class="lookbook-grid" id="lookbookGrid" aria-label="Fashion looks"></section>
+</main>
+
+<footer>Ruby's Closet · Venus Island</footer>
+
+<script>
+const presenters = {
+  tress:{name:"Tress",photo:"11.jpg",role:"Glamour, romance & the spotlight"},
+  ava:{name:"Ava",photo:"21.jpg",role:"Business, power & sharp opinions"},
+  gianna:{name:"Gianna",photo:"31.jpg",role:"Bold style & independence"},
+  ruby:{name:"Ruby",photo:"41.jpg",role:"Owner · Stylist & keeper of secrets"}
+};
+
+const presenterSelect=document.getElementById("presenterSelect");
+const presenterPhoto=document.getElementById("presenterPhoto");
+const presenterName=document.getElementById("presenterName");
+const presenterRole=document.getElementById("presenterRole");
+
+function changePresenter(){
+  const person=presenters[presenterSelect.value] || presenters.tress;
+  presenterPhoto.src=person.photo;
+  presenterPhoto.alt=person.name+" presenter portrait";
+  presenterName.textContent=person.name;
+  presenterRole.textContent=person.role;
+}
+presenterSelect.addEventListener("change",changePresenter);
+changePresenter();
+
+const grid=document.getElementById("lookbookGrid");
+const cards=[];
+for(let number=100;number<=140;number++){
+  const figure=document.createElement("figure");
+  figure.className="look-card";
+  const img=document.createElement("img");
+  img.src=number+".jpg";
+  img.alt="Ruby's Closet look "+number;
+  img.loading="lazy";
+  img.onerror=function(){
+    const placeholder=document.createElement("div");
+    placeholder.className="missing";
+    placeholder.textContent="Upload "+number+".jpg to display this look";
+    img.replaceWith(placeholder);
+  };
+  const caption=document.createElement("figcaption");
+  caption.textContent="LOOK "+number;
+  figure.append(img,caption);
+  cards.push(figure);
+}
+grid.append(...cards);
+</script>
+</body>
+</html>
