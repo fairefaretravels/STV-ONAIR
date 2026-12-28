@@ -310,14 +310,20 @@ img { max-width: 100%; height: auto; }
 .article-inner { max-width: 1100px; margin: auto; padding: 0 28px; }
 .article-section .section-title { color: #111; }
 .article-intro { color: #333; font-size: 17px; max-width: 62ch; margin: 0 0 28px; }
-#soro-blog {
-  background: #fff !important; color: #111 !important;
-  width: 100%; min-height: 120px; overflow: hidden; border: 0;
+.static-card, .sponsor-ad {
+  display: block; max-width: 640px; padding: 24px 28px;
+  border: 2px solid #111; margin-bottom: 24px; color: #111;
+  text-decoration: none;
 }
-#soro-blog h1, #soro-blog h2, #soro-blog h3, #soro-blog h4,
-#soro-blog p, #soro-blog li, #soro-blog span { color: #111; }
-#soro-blog a { color: #1a1a1a; text-decoration: underline; }
-#soro-blog img, #soro-blog video, #soro-blog iframe { max-width: 100%; }
+.static-card strong, .sponsor-ad strong {
+  display: block; font-family: var(--serif); font-size: 24px;
+  font-weight: normal; margin: 6px 0 10px;
+}
+.static-card-kicker, .sponsor-label {
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #555;
+}
+.static-card > span:last-child { font-size: 15px; text-decoration: underline; }
+.sponsor-ad a { color: #111; font-size: 15px; text-decoration: underline; }
 
 /* FOOTER */
 footer {
@@ -604,18 +610,25 @@ document.addEventListener("DOMContentLoaded", () => {
 <!-- ARTICLE -->
 <section class="article-section">
   <div class="article-inner">
-    <h2 class="section-title">How to get on radio</h2>
+    <h2 class="section-title">From THE STATIC</h2>
     <p class="article-intro">
-      Have a show idea, a voice, or a story worth sharing?
-      Here is how to become part of Radio Meltdown.
+      Read the latest story from our newsroom.
     </p>
-    <div id="soro-blog"></div>
+    <a class="static-card" href="/NewsStory/articles/professor-griff/">
+      <span class="static-card-kicker">THE STATIC</span>
+      <strong>Professor Griff Wants to Tell His Own Story</strong>
+      <span>Read the article</span>
+    </a>
+
+    <aside class="sponsor-ad" aria-label="Advertisement">
+      <span class="sponsor-label">Advertisement</span>
+      <strong>FASHUN LUVA</strong>
+      <a href="https://github.com/fairefaretravels/STV-ONAIR/blob/775c7709dd7133bd7376d43b716ace65f02b5557/index.html">Visit FASHUN LUVA</a>
+    </aside>
   </div>
 </section>
 
 </main>
-
-<script src="https://app.trysoro.com/api/embed/e784e64f-d930-4b03-a371-5e21786ec534" defer></script>
 
 <footer>
   <div class="brand">Radio Meltdown</div>
