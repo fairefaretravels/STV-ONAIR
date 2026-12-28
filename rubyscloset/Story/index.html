@@ -79,6 +79,74 @@
     .editable,textarea,select{color:#000;background:#fff;border:1px solid #bbb}
     h1,h2,h3,.eyebrow,.field label,th{color:#000}
   }
+
+  .story-slideshow {
+  padding: 34px 6vw 46px;
+  background: #26060e;
+  border-top: 1px solid rgba(212,175,106,.35);
+}
+
+.slideshow-wrap {
+  max-width: 1200px;
+  margin: auto;
+  text-align: center;
+}
+
+.slide-stage {
+  position: relative;
+  max-width: 980px;
+  margin: auto;
+  aspect-ratio: 16/9;
+  background: #100308;
+  border: 1px solid #d4af6a;
+  overflow: hidden;
+}
+
+.slide-stage img,
+.slide-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity .7s ease;
+}
+
+.slide-stage .active {
+  opacity: 1;
+}
+
+.slide-controls,
+.slide-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.slide-count {
+  color: #f1dca8;
+}
+
+.slide-dot {
+  width: 10px;
+  height: 10px;
+  border: 1px solid #d4af6a;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.slide-dot.active {
+  background: #d4af6a;
+}
+
+@media(max-width:600px) {
+  .slide-stage {
+    aspect-ratio: 4/3;
+  }
+}
 </style>
 </head>
 <body>
@@ -97,6 +165,46 @@
     </div>
   </div>
 </header>
+
+  <section class="story-slideshow">
+
+  <div class="slideshow-wrap">
+
+    <div class="eyebrow">
+      Ruby's Closet · Featured Visuals
+    </div>
+
+    <h2 style="color:#f1dca8">
+      Inside the Collection
+    </h2>
+
+    <div class="slide-stage" id="slideStage">
+
+      <img class="active" src="111.jpg" alt="Look 111">
+
+      <img src="211.jpg" alt="Look 211">
+
+      <img src="311.jpg" alt="Look 311">
+
+      <img src="411.jpg" alt="Look 411">
+
+      <video src="51.mp4"
+        muted playsinline preload="metadata">
+      </video>
+
+    </div>
+
+    <div class="slide-controls">
+      <button class="btn" id="slidePrev">Previous</button>
+      <span class="slide-count" id="slideCount">1 / 5</span>
+      <button class="btn" id="slideNext">Next</button>
+    </div>
+
+    <div class="slide-dots" id="slideDots"></div>
+
+  </div>
+
+</section>
 
 <section id="characters">
   <div class="wrap">
@@ -386,6 +494,83 @@ function resetAll(){
 function renderAll(){ renderCharacters(); renderScenes(); }
 
 renderAll();
+
+  
+(function(){
+  const stage = document.getElementById("slideStage");
+  if (!stage) return;
+
+  const slides = Array.from(stage.children);
+  const dots = document.getElementById("slideDots");
+  const count = document.getElementById("slideCount");
+
+  let current = 0;
+  let timer;
+
+  slides.forEach((slide, i) => {
+    const dot = document.createElement("button");
+    dot.className = "slide-dot" + (i === 0 ? " active" : "");
+    dot.type = "button";
+    dot.setAttribute("aria-label", "Show slide " + (i + 1));
+
+    dot.addEventListener("click", () => show(i, true));
+    dots.appendChild(dot);
+  });
+
+  const dotButtons = Array.from(dots.children);
+
+  function stopVideo() {
+    slides.forEach(slide => {
+      if (slide.tagName === "VIDEO") {
+        slide.pause();
+        slide.currentTime = 0;
+      }
+    });
+  }
+
+  function show(index, manual = false) {
+    stopVideo();
+
+    current = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("active", i === current);
+    });
+
+    dotButtons.forEach((dot, i) => {
+      dot.classList.toggle("active", i === current);
+    });
+
+    count.textContent = (current + 1) + " / " + slides.length;
+
+    if (slides[current].tagName === "VIDEO") {
+      const playback = slides[current].play();
+      if (playback) playback.catch(() => {});
+    }
+
+    if (manual) restart();
+  }
+
+  function restart() {
+    clearInterval(timer);
+    timer = setInterval(() => show(current + 1), 5500);
+  }
+
+  document.getElementById("slidePrev")
+    .addEventListener("click", () => show(current - 1, true));
+
+  document.getElementById("slideNext")
+    .addEventListener("click", () => show(current + 1, true));
+
+  const video = slides.find(slide => slide.tagName === "VIDEO");
+
+  if (video) {
+    video.addEventListener("ended", () => show(current + 1));
+  }
+
+  restart();
+})();
+
 </script>
 </body>
 </html>
